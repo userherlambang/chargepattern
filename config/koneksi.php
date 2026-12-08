@@ -7,10 +7,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-define('CP_DB_HOST', 'localhost');
-define('CP_DB_USER', 'root');
-define('CP_DB_PASS', '');
-define('CP_DB_NAME', 'chargepattern');
+$host = "sql307.infinityfree.com";
+$user = "if0_43642433";
+$pass = "Ym00sJFptpvP";
+$db   = "if0_43642433_chargepattern";
+
+$conn = new mysqli($host, $user, $pass, $db);
 
 // Tentukan base URL relatif terhadap document root agar berfungsi baik di /daming maupun root
 $docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
