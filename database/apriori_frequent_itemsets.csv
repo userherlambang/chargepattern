@@ -1,0 +1,397 @@
+itemset,item_count,support_count,support
+"Admin: Kabupaten",1,1127,0.45925
+"Admin: Kota",1,1327,0.54075
+"Charger: Banyak (>=5)",1,206,0.08394
+"Charger: Sedang (2-4)",1,745,0.30359
+"Charger: Tunggal (1)",1,1503,0.61247
+"Daya: AC fast (11-22 kW)",1,1401,0.5709
+"Daya: AC slow (<=7 kW)",1,284,0.11573
+"Daya: DC fast (25-49 kW)",1,198,0.08068
+"Daya: DC rapid (50-99 kW)",1,368,0.14996
+"Daya: DC ultra-rapid (>=100 kW)",1,203,0.08272
+"Kepadatan 5km: Rendah (1-5)",1,644,0.26243
+"Kepadatan 5km: Sedang (6-20)",1,515,0.20986
+"Kepadatan 5km: Terisolasi (0)",1,560,0.2282
+"Kepadatan 5km: Tinggi (>20)",1,735,0.29951
+"Konektor: 1-2",1,1956,0.79707
+"Konektor: 3-5",1,433,0.17645
+"Lokasi: Lainnya/Unclassified",1,517,0.21068
+"Lokasi: Office & Residential",1,231,0.09413
+"Lokasi: Retail & Commercial",1,566,0.23064
+"Lokasi: Utility (PLN site)",1,686,0.27954
+"Penyedia: Automaker / dealership",1,351,0.14303
+"Penyedia: Independent CPO",1,470,0.19152
+"Penyedia: PLN / SPKLU network",1,1607,0.65485
+"Wilayah: Jawa",1,1583,0.64507
+"Wilayah: Sumatera",1,377,0.15363
+"Admin: Kabupaten + Charger: Sedang (2-4)",2,282,0.11491
+"Admin: Kabupaten + Charger: Tunggal (1)",2,771,0.31418
+"Admin: Kabupaten + Daya: AC fast (11-22 kW)",2,664,0.27058
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5)",2,433,0.17645
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0)",2,500,0.20375
+"Admin: Kabupaten + Konektor: 1-2",2,910,0.37082
+"Admin: Kabupaten + Lokasi: Lainnya/Unclassified",2,212,0.08639
+"Admin: Kabupaten + Lokasi: Utility (PLN site)",2,491,0.20008
+"Admin: Kabupaten + Penyedia: PLN / SPKLU network",2,938,0.38223
+"Admin: Kabupaten + Wilayah: Jawa",2,599,0.24409
+"Admin: Kabupaten + Wilayah: Sumatera",2,200,0.0815
+"Admin: Kota + Charger: Sedang (2-4)",2,463,0.18867
+"Admin: Kota + Charger: Tunggal (1)",2,732,0.29829
+"Admin: Kota + Daya: AC fast (11-22 kW)",2,737,0.30033
+"Admin: Kota + Daya: DC rapid (50-99 kW)",2,227,0.0925
+"Admin: Kota + Kepadatan 5km: Rendah (1-5)",2,211,0.08598
+"Admin: Kota + Kepadatan 5km: Sedang (6-20)",2,360,0.1467
+"Admin: Kota + Kepadatan 5km: Tinggi (>20)",2,696,0.28362
+"Admin: Kota + Konektor: 1-2",2,1046,0.42624
+"Admin: Kota + Konektor: 3-5",2,242,0.09861
+"Admin: Kota + Lokasi: Lainnya/Unclassified",2,305,0.12429
+"Admin: Kota + Lokasi: Retail & Commercial",2,415,0.16911
+"Admin: Kota + Penyedia: Automaker / dealership",2,258,0.10513
+"Admin: Kota + Penyedia: Independent CPO",2,384,0.15648
+"Admin: Kota + Penyedia: PLN / SPKLU network",2,669,0.27262
+"Admin: Kota + Wilayah: Jawa",2,984,0.40098
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW)",2,435,0.17726
+"Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20)",2,307,0.1251
+"Charger: Sedang (2-4) + Konektor: 1-2",2,544,0.22168
+"Charger: Sedang (2-4) + Konektor: 3-5",2,199,0.08109
+"Charger: Sedang (2-4) + Penyedia: Independent CPO",2,225,0.09169
+"Charger: Sedang (2-4) + Penyedia: PLN / SPKLU network",2,459,0.18704
+"Charger: Sedang (2-4) + Wilayah: Jawa",2,595,0.24246
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW)",2,894,0.3643
+"Charger: Tunggal (1) + Daya: AC slow (<=7 kW)",2,254,0.1035
+"Charger: Tunggal (1) + Daya: DC rapid (50-99 kW)",2,216,0.08802
+"Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5)",2,411,0.16748
+"Charger: Tunggal (1) + Kepadatan 5km: Sedang (6-20)",2,319,0.12999
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0)",2,431,0.17563
+"Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20)",2,342,0.13936
+"Charger: Tunggal (1) + Konektor: 1-2",2,1412,0.57539
+"Charger: Tunggal (1) + Lokasi: Lainnya/Unclassified",2,304,0.12388
+"Charger: Tunggal (1) + Lokasi: Retail & Commercial",2,384,0.15648
+"Charger: Tunggal (1) + Lokasi: Utility (PLN site)",2,459,0.18704
+"Charger: Tunggal (1) + Penyedia: Automaker / dealership",2,290,0.11817
+"Charger: Tunggal (1) + Penyedia: PLN / SPKLU network",2,999,0.40709
+"Charger: Tunggal (1) + Wilayah: Jawa",2,817,0.33293
+"Charger: Tunggal (1) + Wilayah: Sumatera",2,295,0.12021
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5)",2,323,0.13162
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Sedang (6-20)",2,277,0.11288
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0)",2,357,0.14548
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20)",2,444,0.18093
+"Daya: AC fast (11-22 kW) + Konektor: 1-2",2,1329,0.54156
+"Daya: AC fast (11-22 kW) + Lokasi: Lainnya/Unclassified",2,327,0.13325
+"Daya: AC fast (11-22 kW) + Lokasi: Retail & Commercial",2,241,0.09821
+"Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site)",2,407,0.16585
+"Daya: AC fast (11-22 kW) + Penyedia: Independent CPO",2,297,0.12103
+"Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",2,997,0.40628
+"Daya: AC fast (11-22 kW) + Wilayah: Jawa",2,945,0.38509
+"Daya: AC fast (11-22 kW) + Wilayah: Sumatera",2,217,0.08843
+"Daya: AC slow (<=7 kW) + Konektor: 1-2",2,273,0.11125
+"Daya: DC rapid (50-99 kW) + Wilayah: Jawa",2,224,0.09128
+"Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",2,493,0.2009
+"Kepadatan 5km: Rendah (1-5) + Lokasi: Utility (PLN site)",2,217,0.08843
+"Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network",2,487,0.19845
+"Kepadatan 5km: Rendah (1-5) + Wilayah: Jawa",2,338,0.13773
+"Kepadatan 5km: Sedang (6-20) + Konektor: 1-2",2,421,0.17156
+"Kepadatan 5km: Sedang (6-20) + Penyedia: PLN / SPKLU network",2,301,0.12266
+"Kepadatan 5km: Sedang (6-20) + Wilayah: Jawa",2,357,0.14548
+"Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",2,474,0.19315
+"Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",2,370,0.15077
+"Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",2,535,0.21801
+"Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",2,568,0.23146
+"Kepadatan 5km: Tinggi (>20) + Lokasi: Lainnya/Unclassified",2,220,0.08965
+"Kepadatan 5km: Tinggi (>20) + Lokasi: Retail & Commercial",2,227,0.0925
+"Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO",2,312,0.12714
+"Kepadatan 5km: Tinggi (>20) + Penyedia: PLN / SPKLU network",2,284,0.11573
+"Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",2,704,0.28688
+"Konektor: 1-2 + Lokasi: Lainnya/Unclassified",2,396,0.16137
+"Konektor: 1-2 + Lokasi: Retail & Commercial",2,505,0.20579
+"Konektor: 1-2 + Lokasi: Utility (PLN site)",2,540,0.22005
+"Konektor: 1-2 + Penyedia: Automaker / dealership",2,333,0.1357
+"Konektor: 1-2 + Penyedia: Independent CPO",2,371,0.15118
+"Konektor: 1-2 + Penyedia: PLN / SPKLU network",2,1233,0.50244
+"Konektor: 1-2 + Wilayah: Jawa",2,1236,0.50367
+"Konektor: 1-2 + Wilayah: Sumatera",2,312,0.12714
+"Konektor: 3-5 + Penyedia: PLN / SPKLU network",2,334,0.1361
+"Konektor: 3-5 + Wilayah: Jawa",2,292,0.11899
+"Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network",2,352,0.14344
+"Lokasi: Lainnya/Unclassified + Wilayah: Jawa",2,364,0.14833
+"Lokasi: Office & Residential + Wilayah: Jawa",2,198,0.08068
+"Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",2,351,0.14303
+"Lokasi: Retail & Commercial + Wilayah: Jawa",2,424,0.17278
+"Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",2,684,0.27873
+"Lokasi: Utility (PLN site) + Wilayah: Jawa",2,272,0.11084
+"Penyedia: Automaker / dealership + Wilayah: Jawa",2,249,0.10147
+"Penyedia: Independent CPO + Wilayah: Jawa",2,431,0.17563
+"Penyedia: PLN / SPKLU network + Wilayah: Jawa",2,889,0.36227
+"Penyedia: PLN / SPKLU network + Wilayah: Sumatera",2,315,0.12836
+"Admin: Kabupaten + Charger: Sedang (2-4) + Penyedia: PLN / SPKLU network",3,232,0.09454
+"Admin: Kabupaten + Charger: Sedang (2-4) + Wilayah: Jawa",3,200,0.0815
+"Admin: Kabupaten + Charger: Tunggal (1) + Daya: AC fast (11-22 kW)",3,512,0.20864
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5)",3,272,0.11084
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0)",3,390,0.15892
+"Admin: Kabupaten + Charger: Tunggal (1) + Konektor: 1-2",3,736,0.29992
+"Admin: Kabupaten + Charger: Tunggal (1) + Lokasi: Utility (PLN site)",3,349,0.14222
+"Admin: Kabupaten + Charger: Tunggal (1) + Penyedia: PLN / SPKLU network",3,643,0.26202
+"Admin: Kabupaten + Charger: Tunggal (1) + Wilayah: Jawa",3,343,0.13977
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5)",3,229,0.09332
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0)",3,320,0.1304
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Konektor: 1-2",3,645,0.26284
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site)",3,308,0.12551
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",3,595,0.24246
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Wilayah: Jawa",3,366,0.14914
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",3,331,0.13488
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network",3,349,0.14222
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5) + Wilayah: Jawa",3,269,0.10962
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",3,423,0.17237
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",3,327,0.13325
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",3,479,0.19519
+"Admin: Kabupaten + Konektor: 1-2 + Lokasi: Utility (PLN site)",3,408,0.16626
+"Admin: Kabupaten + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,750,0.30562
+"Admin: Kabupaten + Konektor: 1-2 + Wilayah: Jawa",3,467,0.1903
+"Admin: Kabupaten + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",3,491,0.20008
+"Admin: Kabupaten + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,462,0.18826
+"Admin: Kota + Charger: Sedang (2-4) + Daya: AC fast (11-22 kW)",3,302,0.12306
+"Admin: Kota + Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20)",3,286,0.11654
+"Admin: Kota + Charger: Sedang (2-4) + Konektor: 1-2",3,370,0.15077
+"Admin: Kota + Charger: Sedang (2-4) + Penyedia: PLN / SPKLU network",3,227,0.0925
+"Admin: Kota + Charger: Sedang (2-4) + Wilayah: Jawa",3,395,0.16096
+"Admin: Kota + Charger: Tunggal (1) + Daya: AC fast (11-22 kW)",3,382,0.15566
+"Admin: Kota + Charger: Tunggal (1) + Kepadatan 5km: Sedang (6-20)",3,227,0.0925
+"Admin: Kota + Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20)",3,325,0.13244
+"Admin: Kota + Charger: Tunggal (1) + Konektor: 1-2",3,676,0.27547
+"Admin: Kota + Charger: Tunggal (1) + Lokasi: Retail & Commercial",3,271,0.11043
+"Admin: Kota + Charger: Tunggal (1) + Penyedia: Automaker / dealership",3,211,0.08598
+"Admin: Kota + Charger: Tunggal (1) + Penyedia: PLN / SPKLU network",3,356,0.14507
+"Admin: Kota + Charger: Tunggal (1) + Wilayah: Jawa",3,474,0.19315
+"Admin: Kota + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20)",3,419,0.17074
+"Admin: Kota + Daya: AC fast (11-22 kW) + Konektor: 1-2",3,684,0.27873
+"Admin: Kota + Daya: AC fast (11-22 kW) + Penyedia: Independent CPO",3,247,0.10065
+"Admin: Kota + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",3,402,0.16381
+"Admin: Kota + Daya: AC fast (11-22 kW) + Wilayah: Jawa",3,579,0.23594
+"Admin: Kota + Kepadatan 5km: Sedang (6-20) + Konektor: 1-2",3,295,0.12021
+"Admin: Kota + Kepadatan 5km: Sedang (6-20) + Penyedia: PLN / SPKLU network",3,208,0.08476
+"Admin: Kota + Kepadatan 5km: Sedang (6-20) + Wilayah: Jawa",3,233,0.09495
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",3,538,0.21923
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Lokasi: Lainnya/Unclassified",3,199,0.08109
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Lokasi: Retail & Commercial",3,217,0.08843
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO",3,294,0.1198
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Penyedia: PLN / SPKLU network",3,267,0.1088
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",3,666,0.27139
+"Admin: Kota + Konektor: 1-2 + Lokasi: Lainnya/Unclassified",3,222,0.09046
+"Admin: Kota + Konektor: 1-2 + Lokasi: Retail & Commercial",3,363,0.14792
+"Admin: Kota + Konektor: 1-2 + Penyedia: Automaker / dealership",3,244,0.09943
+"Admin: Kota + Konektor: 1-2 + Penyedia: Independent CPO",3,305,0.12429
+"Admin: Kota + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,483,0.19682
+"Admin: Kota + Konektor: 1-2 + Wilayah: Jawa",3,769,0.31337
+"Admin: Kota + Lokasi: Lainnya/Unclassified + Wilayah: Jawa",3,249,0.10147
+"Admin: Kota + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",3,258,0.10513
+"Admin: Kota + Lokasi: Retail & Commercial + Wilayah: Jawa",3,316,0.12877
+"Admin: Kota + Penyedia: Independent CPO + Wilayah: Jawa",3,361,0.14711
+"Admin: Kota + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,427,0.174
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20)",3,219,0.08924
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Konektor: 1-2",3,435,0.17726
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",3,250,0.10187
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Wilayah: Jawa",3,380,0.15485
+"Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",3,252,0.10269
+"Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",3,301,0.12266
+"Charger: Sedang (2-4) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,299,0.12184
+"Charger: Sedang (2-4) + Konektor: 1-2 + Wilayah: Jawa",3,457,0.18623
+"Charger: Sedang (2-4) + Penyedia: Independent CPO + Wilayah: Jawa",3,213,0.0868
+"Charger: Sedang (2-4) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,336,0.13692
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5)",3,225,0.09169
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0)",3,311,0.12673
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2",3,894,0.3643
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Lokasi: Lainnya/Unclassified",3,198,0.08068
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site)",3,307,0.1251
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",3,696,0.28362
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Wilayah: Jawa",3,497,0.20253
+"Charger: Tunggal (1) + Daya: AC slow (<=7 kW) + Konektor: 1-2",3,254,0.1035
+"Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",3,378,0.15403
+"Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network",3,289,0.11777
+"Charger: Tunggal (1) + Kepadatan 5km: Sedang (6-20) + Konektor: 1-2",3,303,0.12347
+"Charger: Tunggal (1) + Kepadatan 5km: Sedang (6-20) + Wilayah: Jawa",3,202,0.08231
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",3,415,0.16911
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",3,292,0.11899
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",3,419,0.17074
+"Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",3,316,0.12877
+"Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",3,320,0.1304
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Lainnya/Unclassified",3,282,0.11491
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Retail & Commercial",3,367,0.14955
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Utility (PLN site)",3,428,0.17441
+"Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: Automaker / dealership",3,286,0.11654
+"Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,934,0.3806
+"Charger: Tunggal (1) + Konektor: 1-2 + Wilayah: Jawa",3,779,0.31744
+"Charger: Tunggal (1) + Konektor: 1-2 + Wilayah: Sumatera",3,271,0.11043
+"Charger: Tunggal (1) + Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network",3,225,0.09169
+"Charger: Tunggal (1) + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",3,290,0.11817
+"Charger: Tunggal (1) + Lokasi: Retail & Commercial + Wilayah: Jawa",3,270,0.11002
+"Charger: Tunggal (1) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",3,458,0.18663
+"Charger: Tunggal (1) + Penyedia: Automaker / dealership + Wilayah: Jawa",3,200,0.0815
+"Charger: Tunggal (1) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,437,0.17808
+"Charger: Tunggal (1) + Penyedia: PLN / SPKLU network + Wilayah: Sumatera",3,243,0.09902
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",3,312,0.12714
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network",3,282,0.11491
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Sedang (6-20) + Konektor: 1-2",3,265,0.10799
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Sedang (6-20) + Wilayah: Jawa",3,208,0.08476
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",3,352,0.14344
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",3,249,0.10147
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",3,348,0.14181
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",3,400,0.163
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO",3,214,0.0872
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",3,429,0.17482
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Lainnya/Unclassified",3,302,0.12306
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Retail & Commercial",3,234,0.09535
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Utility (PLN site)",3,392,0.15974
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: Independent CPO",3,276,0.11247
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,946,0.38549
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Wilayah: Jawa",3,877,0.35738
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Wilayah: Sumatera",3,217,0.08843
+"Daya: AC fast (11-22 kW) + Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network",3,227,0.0925
+"Daya: AC fast (11-22 kW) + Lokasi: Lainnya/Unclassified + Wilayah: Jawa",3,234,0.09535
+"Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",3,406,0.16544
+"Daya: AC fast (11-22 kW) + Penyedia: Independent CPO + Wilayah: Jawa",3,279,0.11369
+"Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,588,0.23961
+"Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network + Wilayah: Sumatera",3,197,0.08028
+"Kepadatan 5km: Rendah (1-5) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,356,0.14507
+"Kepadatan 5km: Rendah (1-5) + Konektor: 1-2 + Wilayah: Jawa",3,256,0.10432
+"Kepadatan 5km: Rendah (1-5) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",3,217,0.08843
+"Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,254,0.1035
+"Kepadatan 5km: Sedang (6-20) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,225,0.09169
+"Kepadatan 5km: Sedang (6-20) + Konektor: 1-2 + Wilayah: Jawa",3,295,0.12021
+"Kepadatan 5km: Sedang (6-20) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,199,0.08109
+"Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Lokasi: Utility (PLN site)",3,332,0.13529
+"Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",3,460,0.18745
+"Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",3,369,0.15037
+"Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Penyedia: Independent CPO",3,251,0.10228
+"Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Wilayah: Jawa",3,542,0.22086
+"Kepadatan 5km: Tinggi (>20) + Lokasi: Lainnya/Unclassified + Wilayah: Jawa",3,212,0.08639
+"Kepadatan 5km: Tinggi (>20) + Lokasi: Retail & Commercial + Wilayah: Jawa",3,218,0.08883
+"Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO + Wilayah: Jawa",3,306,0.12469
+"Kepadatan 5km: Tinggi (>20) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,268,0.10921
+"Konektor: 1-2 + Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network",3,269,0.10962
+"Konektor: 1-2 + Lokasi: Lainnya/Unclassified + Wilayah: Jawa",3,270,0.11002
+"Konektor: 1-2 + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",3,333,0.1357
+"Konektor: 1-2 + Lokasi: Retail & Commercial + Wilayah: Jawa",3,373,0.152
+"Konektor: 1-2 + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",3,539,0.21964
+"Konektor: 1-2 + Lokasi: Utility (PLN site) + Wilayah: Jawa",3,201,0.08191
+"Konektor: 1-2 + Penyedia: Automaker / dealership + Wilayah: Jawa",3,233,0.09495
+"Konektor: 1-2 + Penyedia: Independent CPO + Wilayah: Jawa",3,337,0.13733
+"Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,655,0.26691
+"Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Sumatera",3,255,0.10391
+"Konektor: 3-5 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,203,0.08272
+"Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,216,0.08802
+"Lokasi: Retail & Commercial + Penyedia: Automaker / dealership + Wilayah: Jawa",3,249,0.10147
+"Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",3,271,0.11043
+"Admin: Kabupaten + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0)",4,281,0.11451
+"Admin: Kabupaten + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2",4,512,0.20864
+"Admin: Kabupaten + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site)",4,241,0.09821
+"Admin: Kabupaten + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",4,469,0.19112
+"Admin: Kabupaten + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Wilayah: Jawa",4,243,0.09902
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",4,254,0.1035
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network",4,205,0.08354
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",4,377,0.15363
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",4,263,0.10717
+"Admin: Kabupaten + Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",4,380,0.15485
+"Admin: Kabupaten + Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Utility (PLN site)",4,333,0.1357
+"Admin: Kabupaten + Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,613,0.2498
+"Admin: Kabupaten + Charger: Tunggal (1) + Konektor: 1-2 + Wilayah: Jawa",4,333,0.1357
+"Admin: Kabupaten + Charger: Tunggal (1) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,349,0.14222
+"Admin: Kabupaten + Charger: Tunggal (1) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,255,0.10391
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",4,221,0.09006
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network",4,210,0.08557
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",4,316,0.12877
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",4,223,0.09087
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",4,315,0.12836
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Utility (PLN site)",4,297,0.12103
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,577,0.23513
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Wilayah: Jawa",4,349,0.14222
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,308,0.12551
+"Admin: Kabupaten + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,312,0.12714
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,259,0.10554
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2 + Wilayah: Jawa",4,206,0.08394
+"Admin: Kabupaten + Kepadatan 5km: Rendah (1-5) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,214,0.0872
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Lokasi: Utility (PLN site)",4,295,0.12021
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,412,0.16789
+"Admin: Kabupaten + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,327,0.13325
+"Admin: Kabupaten + Konektor: 1-2 + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,408,0.16626
+"Admin: Kabupaten + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,353,0.14385
+"Admin: Kota + Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20)",4,206,0.08394
+"Admin: Kota + Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Konektor: 1-2",4,302,0.12306
+"Admin: Kota + Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Wilayah: Jawa",4,274,0.11165
+"Admin: Kota + Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",4,238,0.09698
+"Admin: Kota + Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",4,280,0.1141
+"Admin: Kota + Charger: Sedang (2-4) + Konektor: 1-2 + Wilayah: Jawa",4,323,0.13162
+"Admin: Kota + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2",4,382,0.15566
+"Admin: Kota + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network",4,227,0.0925
+"Admin: Kota + Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Wilayah: Jawa",4,254,0.1035
+"Admin: Kota + Charger: Tunggal (1) + Kepadatan 5km: Sedang (6-20) + Konektor: 1-2",4,214,0.0872
+"Admin: Kota + Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",4,300,0.12225
+"Admin: Kota + Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",4,304,0.12388
+"Admin: Kota + Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Retail & Commercial",4,256,0.10432
+"Admin: Kota + Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: Automaker / dealership",4,208,0.08476
+"Admin: Kota + Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,321,0.13081
+"Admin: Kota + Charger: Tunggal (1) + Konektor: 1-2 + Wilayah: Jawa",4,446,0.18174
+"Admin: Kota + Charger: Tunggal (1) + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",4,211,0.08598
+"Admin: Kota + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",4,376,0.15322
+"Admin: Kota + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO",4,199,0.08109
+"Admin: Kota + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",4,405,0.16504
+"Admin: Kota + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: Independent CPO",4,227,0.0925
+"Admin: Kota + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,369,0.15037
+"Admin: Kota + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Wilayah: Jawa",4,528,0.21516
+"Admin: Kota + Daya: AC fast (11-22 kW) + Penyedia: Independent CPO + Wilayah: Jawa",4,238,0.09698
+"Admin: Kota + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,276,0.11247
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Penyedia: Independent CPO",4,235,0.09576
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Wilayah: Jawa",4,513,0.20905
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Lokasi: Retail & Commercial + Wilayah: Jawa",4,208,0.08476
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO + Wilayah: Jawa",4,288,0.11736
+"Admin: Kota + Kepadatan 5km: Tinggi (>20) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,252,0.10269
+"Admin: Kota + Konektor: 1-2 + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",4,244,0.09943
+"Admin: Kota + Konektor: 1-2 + Lokasi: Retail & Commercial + Wilayah: Jawa",4,273,0.11125
+"Admin: Kota + Konektor: 1-2 + Penyedia: Independent CPO + Wilayah: Jawa",4,285,0.11614
+"Admin: Kota + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,302,0.12306
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2",4,219,0.08924
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Wilayah: Jawa",4,214,0.0872
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,250,0.10187
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Wilayah: Jawa",4,380,0.15485
+"Charger: Sedang (2-4) + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,206,0.08394
+"Charger: Sedang (2-4) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Wilayah: Jawa",4,246,0.10024
+"Charger: Sedang (2-4) + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,236,0.09617
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2",4,225,0.09169
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2",4,311,0.12673
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site)",4,213,0.0868
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Penyedia: PLN / SPKLU network",4,305,0.12429
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Lainnya/Unclassified",4,198,0.08068
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Utility (PLN site)",4,307,0.1251
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,696,0.28362
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Konektor: 1-2 + Wilayah: Jawa",4,497,0.20253
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,306,0.12469
+"Charger: Tunggal (1) + Daya: AC fast (11-22 kW) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,335,0.13651
+"Charger: Tunggal (1) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,261,0.10636
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Lokasi: Utility (PLN site)",4,283,0.11532
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,403,0.16422
+"Charger: Tunggal (1) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,291,0.11858
+"Charger: Tunggal (1) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Wilayah: Jawa",4,296,0.12062
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network",4,212,0.08639
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership",4,286,0.11654
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Retail & Commercial + Wilayah: Jawa",4,256,0.10432
+"Charger: Tunggal (1) + Konektor: 1-2 + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,427,0.174
+"Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: Automaker / dealership + Wilayah: Jawa",4,197,0.08028
+"Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,419,0.17074
+"Charger: Tunggal (1) + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Sumatera",4,222,0.09046
+"Charger: Tunggal (1) + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership + Wilayah: Jawa",4,200,0.0815
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Rendah (1-5) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,271,0.11043
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Sedang (6-20) + Konektor: 1-2 + Wilayah: Jawa",4,197,0.08028
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Lokasi: Utility (PLN site)",4,246,0.10024
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Penyedia: PLN / SPKLU network",4,344,0.14018
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Terisolasi (0) + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,248,0.10106
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Wilayah: Jawa",4,385,0.15689
+"Daya: AC fast (11-22 kW) + Kepadatan 5km: Tinggi (>20) + Penyedia: Independent CPO + Wilayah: Jawa",4,213,0.0868
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Lainnya/Unclassified + Penyedia: PLN / SPKLU network",4,209,0.08517
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Lainnya/Unclassified + Wilayah: Jawa",4,209,0.08517
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,391,0.15933
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: Independent CPO + Wilayah: Jawa",4,258,0.10513
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,541,0.22046
+"Daya: AC fast (11-22 kW) + Konektor: 1-2 + Penyedia: PLN / SPKLU network + Wilayah: Sumatera",4,197,0.08028
+"Kepadatan 5km: Terisolasi (0) + Konektor: 1-2 + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network",4,331,0.13488
+"Kepadatan 5km: Tinggi (>20) + Konektor: 1-2 + Penyedia: Independent CPO + Wilayah: Jawa",4,246,0.10024
+"Konektor: 1-2 + Lokasi: Retail & Commercial + Penyedia: Automaker / dealership + Wilayah: Jawa",4,233,0.09495
+"Konektor: 1-2 + Lokasi: Utility (PLN site) + Penyedia: PLN / SPKLU network + Wilayah: Jawa",4,201,0.08191

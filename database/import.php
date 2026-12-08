@@ -1,0 +1,213 @@
+<?php
+/**
+ * Importer Dataset spklu_stations.csv & Pembangun Tabel ChargePattern
+ * Dapat dipanggil otomatis oleh config/koneksi.php saat database masih kosong,
+ * atau dijalankan langsung melalui browser untuk impor ulang / rebuild Apriori.
+ */
+
+require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'proses' . DIRECTORY_SEPARATOR . 'apriori_engine.php';
+
+function cp_ensure_tables(mysqli $conn): void {
+    $sqlFile = __DIR__ . DIRECTORY_SEPARATOR . 'chargepattern.sql';
+    if (!file_exists($sqlFile)) {
+        return;
+    }
+    $sql = file_get_contents($sqlFile);
+    if ($sql === false) {
+        return;
+    }
+    // Hapus komentar baris SQL lalu jalankan statement CREATE TABLE IF NOT EXISTS satu per satu
+    $sql = preg_replace('/^\s*--.*$/m', '', $sql);
+    $statements = array_filter(array_map('trim', explode(';', $sql)));
+    foreach ($statements as $stmt) {
+        if ($stmt === '' || stripos($stmt, 'CREATE DATABASE') === 0 || stripos($stmt, 'USE ') === 0) {
+            continue;
+        }
+        $conn->query($stmt);
+    }
+}
+
+function cp_import_stations_csv(mysqli $conn, string $csvPath): array {
+    if (!file_exists($csvPath)) {
+        return ['ok' => false, 'error' => 'File spklu_stations.csv tidak ditemukan di: ' . $csvPath];
+    }
+
+    @set_time_limit(300);
+    $fp = fopen($csvPath, 'r');
+    if (!$fp) {
+        return ['ok' => false, 'error' => 'Gagal membuka file CSV.'];
+    }
+
+    $header = fgetcsv($fp, 0, ',');
+    if (!$header) {
+        fclose($fp);
+        return ['ok' => false, 'error' => 'Header CSV kosong atau tidak valid.'];
+    }
+    // Bersihkan UTF-8 BOM jika ada
+    $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string)$header[0]);
+    $colIndex = array_flip($header);
+
+    $getVal = static function (array $row, string $col, $default = '') use ($colIndex) {
+        if (!isset($colIndex[$col])) {
+            return $default;
+        }
+        $idx = $colIndex[$col];
+        return isset($row[$idx]) ? trim((string)$row[$idx]) : $default;
+    };
+
+    $conn->begin_transaction();
+    try {
+        $conn->query("SET FOREIGN_KEY_CHECKS = 0");
+        $conn->query("TRUNCATE TABLE stations");
+        $conn->query("SET FOREIGN_KEY_CHECKS = 1");
+
+        $sql = "INSERT INTO stations (
+            station_id, location_name, address, provider_type, operator_brand,
+            location_type, location_group, province_name, bps_province_code,
+            regency_city_raw, regency_city_clean, admin_level, bps_regency_code,
+            latitude, longitude, station_power_kW, station_power_tier, type_charge_source,
+            n_chargerboxes, total_chargers, total_connectors, max_box_power_kW, box_types,
+            status_active, colocation_cluster_id, colocation_cluster_size, quality_flags,
+            merged_from_station_ids, n_merged, nearest_road_km, nearest_road_station_id,
+            nearest_road_station_name, stations_within_1km, stations_within_1km_names,
+            stations_within_1km_ids, stations_within_3km, stations_within_3km_names,
+            stations_within_3km_ids, stations_within_5km, stations_within_5km_names,
+            stations_within_5km_ids, local_density_1km, local_density_3km, local_density_5km
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+
+        $stmt = $conn->prepare($sql);
+        if (!$stmt) {
+            throw new RuntimeException('Prepare statement gagal: ' . $conn->error);
+        }
+
+        $imported = 0;
+        while (($row = fgetcsv($fp, 0, ',')) !== false) {
+            if (count($row) < 10) {
+                continue;
+            }
+            $stationId = (int)$getVal($row, 'station_id', 0);
+            if ($stationId <= 0) {
+                continue;
+            }
+
+            $locationName = $getVal($row, 'location_name');
+            $address = $getVal($row, 'address');
+            $providerType = $getVal($row, 'provider_type');
+            $operatorBrand = $getVal($row, 'operator_brand');
+            $locationType = $getVal($row, 'location_type');
+            $locationGroup = $getVal($row, 'location_group');
+            $provinceName = $getVal($row, 'province_name');
+            $bpsProv = $getVal($row, 'bps_province_code');
+            $regRaw = $getVal($row, 'regency_city_raw');
+            $regClean = $getVal($row, 'regency_city_clean');
+            $adminLevel = $getVal($row, 'admin_level');
+            $bpsReg = $getVal($row, 'bps_regency_code');
+
+            $latRaw = $getVal($row, 'latitude');
+            $lngRaw = $getVal($row, 'longitude');
+            $latitude = ($latRaw === '') ? null : (float)$latRaw;
+            $longitude = ($lngRaw === '') ? null : (float)$lngRaw;
+
+            $powerKw = (float)$getVal($row, 'station_power_kW', 0);
+            $powerTier = $getVal($row, 'station_power_tier');
+            $typeSource = $getVal($row, 'type_charge_source');
+            $nBoxes = (int)$getVal($row, 'n_chargerboxes', 0);
+            $totChargers = (int)$getVal($row, 'total_chargers', 0);
+            $totConn = (int)$getVal($row, 'total_connectors', 0);
+            $maxBoxKw = (float)$getVal($row, 'max_box_power_kW', 0);
+            $boxTypes = $getVal($row, 'box_types');
+            $statusActive = (int)$getVal($row, 'status_active', 1);
+
+            $clusterIdRaw = $getVal($row, 'colocation_cluster_id');
+            $clusterId = ($clusterIdRaw === '') ? null : (int)$clusterIdRaw;
+            $clusterSize = (int)$getVal($row, 'colocation_cluster_size', 1);
+            $qualityFlags = $getVal($row, 'quality_flags');
+            $mergedIds = $getVal($row, 'merged_from_station_ids');
+            $nMerged = (int)$getVal($row, 'n_merged', 1);
+            $nearestKm = (float)$getVal($row, 'nearest_road_km', 0);
+            $nearestIdRaw = $getVal($row, 'nearest_road_station_id');
+            $nearestId = ($nearestIdRaw === '') ? null : (int)$nearestIdRaw;
+            $nearestName = $getVal($row, 'nearest_road_station_name');
+
+            $w1 = (int)$getVal($row, 'stations_within_1km', 0);
+            $w1n = $getVal($row, 'stations_within_1km_names');
+            $w1i = $getVal($row, 'stations_within_1km_ids');
+            $w3 = (int)$getVal($row, 'stations_within_3km', 0);
+            $w3n = $getVal($row, 'stations_within_3km_names');
+            $w3i = $getVal($row, 'stations_within_3km_ids');
+            $w5 = (int)$getVal($row, 'stations_within_5km', 0);
+            $w5n = $getVal($row, 'stations_within_5km_names');
+            $w5i = $getVal($row, 'stations_within_5km_ids');
+
+            $ld1 = (float)$getVal($row, 'local_density_1km', 0);
+            $ld3 = (float)$getVal($row, 'local_density_3km', 0);
+            $ld5 = (float)$getVal($row, 'local_density_5km', 0);
+
+            $stmt->bind_param(
+                'issssssssssssdddssiiidsiiissidisissississddd',
+                $stationId, $locationName, $address, $providerType, $operatorBrand,
+                $locationType, $locationGroup, $provinceName, $bpsProv,
+                $regRaw, $regClean, $adminLevel, $bpsReg,
+                $latitude, $longitude, $powerKw, $powerTier, $typeSource,
+                $nBoxes, $totChargers, $totConn, $maxBoxKw, $boxTypes,
+                $statusActive, $clusterId, $clusterSize, $qualityFlags,
+                $mergedIds, $nMerged, $nearestKm, $nearestId,
+                $nearestName, $w1, $w1n,
+                $w1i, $w3, $w3n,
+                $w3i, $w5, $w5n,
+                $w5i, $ld1, $ld3, $ld5
+            );
+            $stmt->execute();
+            $imported++;
+        }
+
+        $stmt->close();
+        $conn->commit();
+        fclose($fp);
+
+        return ['ok' => true, 'imported' => $imported];
+    } catch (Throwable $e) {
+        $conn->rollback();
+        fclose($fp);
+        return ['ok' => false, 'error' => $e->getMessage()];
+    }
+}
+
+function cp_bootstrap_database(mysqli $conn, bool $forceRebuild = false): array {
+    cp_ensure_tables($conn);
+
+    $res = $conn->query("SELECT COUNT(*) AS cnt FROM stations");
+    $countStations = $res ? (int)$res->fetch_assoc()['cnt'] : 0;
+
+    $importRes = ['ok' => true, 'imported' => $countStations, 'skipped' => true];
+    if ($forceRebuild || $countStations === 0) {
+        $csvPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'spklu_stations.csv';
+        $importRes = cp_import_stations_csv($conn, $csvPath);
+        if (!$importRes['ok']) {
+            return $importRes;
+        }
+    }
+
+    $resRules = $conn->query("SELECT COUNT(*) AS cnt FROM apriori_rules");
+    $countRules = $resRules ? (int)$resRules->fetch_assoc()['cnt'] : 0;
+    $aprioriRes = ['ok' => true, 'skipped' => true];
+
+    if ($forceRebuild || $countRules === 0) {
+        $aprioriRes = cp_run_apriori($conn, 0.08, 0.50, 1.05, 4, true);
+    }
+
+    return [
+        'ok' => true,
+        'import' => $importRes,
+        'apriori' => $aprioriRes,
+    ];
+}
+
+// Jika file ini diakses langsung via browser (database/import.php)
+if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'koneksi.php';
+    $force = isset($_GET['rebuild']) && $_GET['rebuild'] === '1';
+    $result = cp_bootstrap_database($conn, $force);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+}
