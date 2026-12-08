@@ -38,7 +38,7 @@ function cp_import_stations_csv(mysqli $conn, string $csvPath): array {
         return ['ok' => false, 'error' => 'Gagal membuka file CSV.'];
     }
 
-    $header = fgetcsv($fp, 0, ',');
+    $header = fgetcsv($fp);
     if (!$header) {
         fclose($fp);
         return ['ok' => false, 'error' => 'Header CSV kosong atau tidak valid.'];
@@ -81,7 +81,7 @@ function cp_import_stations_csv(mysqli $conn, string $csvPath): array {
         }
 
         $imported = 0;
-        while (($row = fgetcsv($fp, 0, ',')) !== false) {
+        while (($row = fgetcsv($fp)) !== false) {
             if (count($row) < 10) {
                 continue;
             }
@@ -204,7 +204,11 @@ function cp_bootstrap_database(mysqli $conn, bool $forceRebuild = false): array 
 }
 
 // Jika file ini diakses langsung via browser (database/import.php)
-if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+$isDirectImport = (PHP_SAPI !== 'cli') && (
+    (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') ?: '') === __FILE__
+    || str_replace('\\', '/', (string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === str_replace('\\', '/', __FILE__)
+);
+if ($isDirectImport) {
     require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'koneksi.php';
     $force = isset($_GET['rebuild']) && $_GET['rebuild'] === '1';
     $result = cp_bootstrap_database($conn, $force);

@@ -138,7 +138,11 @@ function cp_get_filter_options(mysqli $conn): array {
 }
 
 // Endpoint AJAX/JSON jika dipanggil langsung: proses/pencarian.php?format=json
-if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+$isDirectSearch = (
+    (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') ?: '') === __FILE__
+    || str_replace('\\', '/', (string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === str_replace('\\', '/', __FILE__)
+);
+if ($isDirectSearch) {
     header('Content-Type: application/json; charset=utf-8');
     $format = $_GET['format'] ?? 'json';
 

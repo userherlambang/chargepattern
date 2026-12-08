@@ -3,23 +3,52 @@
  * Konfigurasi & Koneksi Database ChargePattern (MySQLi)
  */
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+mysqli_report(MYSQLI_REPORT_OFF);
+
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    @session_start();
 }
 
-$host = "sql307.infinityfree.com";
-$user = "if0_43642433";
-$pass = "Ym00sJFptpvP";
-$db   = "if0_43642433_chargepattern";
+// Deteksi lingkungan lokal (XAMPP) vs hosting (InfinityFree)
+$httpHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+$isLocal = (
+    PHP_SAPI === 'cli'
+    || strpos($httpHost, 'localhost') !== false
+    || strpos($httpHost, '127.0.0.1') !== false
+);
 
-$conn = new mysqli($host, $user, $pass, $db);
+if ($isLocal) {
+    define('CP_DB_HOST', 'localhost');
+    define('CP_DB_USER', 'root');
+    define('CP_DB_PASS', '');
+    define('CP_DB_NAME', 'chargepattern');
+} else {
+    define('CP_DB_HOST', 'sql307.infinityfree.com');
+    define('CP_DB_USER', 'if0_43642433');
+    define('CP_DB_PASS', 'Ym00sJFptpvP');
+    define('CP_DB_NAME', 'if0_43642433_chargepattern');
+}
 
-// Tentukan base URL relatif terhadap document root agar berfungsi baik di /daming maupun root
-$docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
-$appRoot = str_replace('\\', '/', realpath(dirname(__DIR__)) ?: '');
+// Tentukan BASE_URL relatif terhadap document root agar berfungsi baik di /daming maupun root
+$appDir = str_replace('\\', '/', dirname(__DIR__));
+$docRaw = str_replace('\\', '/', rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/\\'));
+$appReal = str_replace('\\', '/', realpath($appDir) ?: $appDir);
+$docReal = $docRaw !== '' ? str_replace('\\', '/', realpath($docRaw) ?: $docRaw) : '';
+
 $basePath = '';
-if ($docRoot !== '' && stripos($appRoot, $docRoot) === 0) {
-    $basePath = substr($appRoot, strlen($docRoot));
+if ($docReal !== '' && stripos($appReal, $docReal) === 0) {
+    $basePath = substr($appReal, strlen($docReal));
+} elseif ($docRaw !== '' && stripos($appDir, $docRaw) === 0) {
+    $basePath = substr($appDir, strlen($docRaw));
+} elseif (!empty($_SERVER['SCRIPT_NAME']) && !empty($_SERVER['SCRIPT_FILENAME'])) {
+    $scriptName = str_replace('\\', '/', (string)$_SERVER['SCRIPT_NAME']);
+    $scriptFile = str_replace('\\', '/', (string)$_SERVER['SCRIPT_FILENAME']);
+    if (stripos($scriptFile, $appDir) === 0) {
+        $relSelf = substr($scriptFile, strlen($appDir));
+        if ($relSelf !== '' && substr($scriptName, -strlen($relSelf)) === $relSelf) {
+            $basePath = substr($scriptName, 0, -strlen($relSelf));
+        }
+    }
 }
 $basePath = '/' . trim($basePath, '/');
 if ($basePath === '/') {
@@ -27,11 +56,21 @@ if ($basePath === '/') {
 }
 define('BASE_URL', $basePath);
 
-mysqli_report(MYSQLI_REPORT_OFF);
+// Koneksi langsung ke database target (tanpa CREATE DATABASE di shared hosting)
+$conn = @new mysqli(CP_DB_HOST, CP_DB_USER, CP_DB_PASS, CP_DB_NAME);
 
-$conn = @new mysqli(CP_DB_HOST, CP_DB_USER, CP_DB_PASS);
+// Pada lingkungan lokal XAMPP, buat database otomatis jika belum ada (errno 1049)
+if ($conn->connect_errno === 1049 && $isLocal) {
+    $tmpConn = @new mysqli(CP_DB_HOST, CP_DB_USER, CP_DB_PASS);
+    if (!$tmpConn->connect_errno) {
+        $tmpConn->set_charset('utf8mb4');
+        $tmpConn->query("CREATE DATABASE IF NOT EXISTS `" . CP_DB_NAME . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+        $tmpConn->close();
+        $conn = @new mysqli(CP_DB_HOST, CP_DB_USER, CP_DB_PASS, CP_DB_NAME);
+    }
+}
+
 if ($conn->connect_errno) {
-    $dbError = $conn->connect_error;
     http_response_code(503);
     ?>
     <!DOCTYPE html>
@@ -39,7 +78,7 @@ if ($conn->connect_errno) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Koneksi Database Diperlukan — ChargePattern</title>
+        <title>Koneksi Database Bermasalah — ChargePattern</title>
         <style>
             body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; padding:24px; }
             .card { max-width:540px; background:#fff; border-radius:16px; padding:32px; box-shadow:0 10px 30px rgba(15,23,42,.08); border:1px solid #e2e8f0; }
@@ -51,10 +90,10 @@ if ($conn->connect_errno) {
     </head>
     <body>
         <div class="card">
-            <h1>Database MySQL Belum Aktif</h1>
-            <p>ChargePattern membutuhkan layanan <strong>MySQL (XAMPP)</strong> untuk memuat dataset <code>spklu_stations.csv</code> dan menjalankan analitik Apriori.</p>
-            <p>Silakan buka <strong>XAMPP Control Panel</strong>, klik <strong>Start</strong> pada modul <strong>MySQL</strong>, lalu muat ulang halaman ini. Database <code>chargepattern</code> akan dibuat dan diimpor secara otomatis.</p>
-            <div class="err">Detail teknis: <?= htmlspecialchars($dbError) ?></div>
+            <h1>Koneksi Database Tidak Tersedia</h1>
+            <p>Aplikasi <strong>ChargePattern</strong> belum dapat terhubung ke server database MySQL.</p>
+            <p>Pastikan layanan MySQL aktif dan database <code>chargepattern</code> sudah dibuat serta dikonfigurasi pada panel hosting atau XAMPP Anda.</p>
+            <div class="err">Kode kesalahan MySQL: <?= (int)$conn->connect_errno ?></div>
         </div>
     </body>
     </html>
@@ -64,20 +103,18 @@ if ($conn->connect_errno) {
 
 $conn->set_charset('utf8mb4');
 
-// Buat database jika belum ada
-$conn->query("CREATE DATABASE IF NOT EXISTS `" . CP_DB_NAME . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-$conn->select_db(CP_DB_NAME);
-
-// Auto-bootstrap schema, dataset CSV, dan hasil Apriori jika tabel belum ada / masih kosong
+// Auto-bootstrap schema, dataset CSV, dan hasil Apriori hanya jika tabel belum ada atau masih kosong
 $tblCheck = $conn->query("SHOW TABLES LIKE 'stations'");
 $needsBootstrap = (!$tblCheck || $tblCheck->num_rows === 0);
 if (!$needsBootstrap) {
     $cntCheck = $conn->query("SELECT COUNT(*) AS cnt FROM stations");
-    if (!$cntCheck || (int)$cntCheck->fetch_assoc()['cnt'] === 0) {
+    $cntRow = $cntCheck ? $cntCheck->fetch_assoc() : null;
+    if (!$cntRow || (int)$cntRow['cnt'] === 0) {
         $needsBootstrap = true;
     } else {
         $ruleCheck = $conn->query("SELECT COUNT(*) AS cnt FROM apriori_rules");
-        if (!$ruleCheck || (int)$ruleCheck->fetch_assoc()['cnt'] === 0) {
+        $ruleRow = $ruleCheck ? $ruleCheck->fetch_assoc() : null;
+        if (!$ruleRow || (int)$ruleRow['cnt'] === 0) {
             $needsBootstrap = true;
         }
     }
@@ -112,4 +149,3 @@ function cp_get_user_token(): string {
 }
 
 require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'functions.php';
-
