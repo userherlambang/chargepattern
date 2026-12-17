@@ -208,49 +208,80 @@ $payload = [
     ],
 ];
 
-$endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode(CP_GEMINI_MODEL) . ':generateContent?key=' . rawurlencode(CP_GEMINI_API_KEY);
 $jsonBody = json_encode($payload, JSON_UNESCAPED_UNICODE);
 
-$responseRaw = false;
-$httpStatus = 0;
-$transportError = '';
+function cp_ai_call_gemini(string $model, string $jsonBody): array {
+    $endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent?key=' . rawurlencode(CP_GEMINI_API_KEY);
+    $responseRaw = false;
+    $httpStatus = 0;
+    $transportError = '';
 
-if (function_exists('curl_init')) {
-    $ch = curl_init($endpoint);
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-        CURLOPT_POSTFIELDS => $jsonBody,
-        CURLOPT_TIMEOUT => 20,
-        CURLOPT_CONNECTTIMEOUT => 8,
-        CURLOPT_SSL_VERIFYPEER => true,
-    ]);
-    $responseRaw = curl_exec($ch);
-    $httpStatus = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    if ($responseRaw === false) {
-        $transportError = 'Koneksi ke server AI gagal: ' . curl_error($ch);
+    if (function_exists('curl_init')) {
+        $ch = curl_init($endpoint);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_POSTFIELDS => $jsonBody,
+            CURLOPT_TIMEOUT => 20,
+            CURLOPT_CONNECTTIMEOUT => 8,
+            CURLOPT_SSL_VERIFYPEER => true,
+        ]);
+        $responseRaw = curl_exec($ch);
+        $httpStatus = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($responseRaw === false) {
+            $transportError = 'Koneksi ke server AI gagal: ' . curl_error($ch);
+        }
+        curl_close($ch);
+    } else {
+        $opts = [
+            'http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: application/json\r\n",
+                'content' => $jsonBody,
+                'timeout' => 20,
+                'ignore_errors' => true,
+            ],
+        ];
+        $ctx = stream_context_create($opts);
+        $responseRaw = @file_get_contents($endpoint, false, $ctx);
+        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+            $httpStatus = (int)$m[1];
+        }
+        if ($responseRaw === false) {
+            $transportError = 'Server hosting tidak mendukung koneksi keluar ke Gemini API.';
+        }
     }
-    curl_close($ch);
-} else {
-    $opts = [
-        'http' => [
-            'method' => 'POST',
-            'header' => "Content-Type: application/json\r\n",
-            'content' => $jsonBody,
-            'timeout' => 20,
-            'ignore_errors' => true,
-        ],
+
+    return [
+        'raw' => $responseRaw,
+        'status' => $httpStatus,
+        'transport_error' => $transportError,
     ];
-    $ctx = stream_context_create($opts);
-    $responseRaw = @file_get_contents($endpoint, false, $ctx);
-    if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
-        $httpStatus = (int)$m[1];
+}
+
+$modelsToTry = array_values(array_unique([
+    CP_GEMINI_MODEL,
+    'gemini-3.5-flash-lite',
+    'gemini-flash-lite-latest',
+]));
+
+$callResult = ['raw' => false, 'status' => 0, 'transport_error' => ''];
+$decoded = null;
+foreach ($modelsToTry as $tryModel) {
+    $callResult = cp_ai_call_gemini($tryModel, $jsonBody);
+    if ($callResult['raw'] === false) {
+        break;
     }
-    if ($responseRaw === false) {
-        $transportError = 'Server hosting tidak mendukung koneksi keluar ke Gemini API.';
+    $decoded = json_decode($callResult['raw'], true);
+    if ($callResult['status'] !== 404) {
+        break;
     }
 }
+
+$responseRaw = $callResult['raw'];
+$httpStatus = $callResult['status'];
+$transportError = $callResult['transport_error'];
 
 if ($responseRaw === false) {
     cp_ai_json([
@@ -259,13 +290,14 @@ if ($responseRaw === false) {
     ], 502);
 }
 
-$decoded = json_decode($responseRaw, true);
 if ($httpStatus >= 400 || !is_array($decoded)) {
     // Jangan pernah mengekspos API key atau detail sensitif pada pesan error
     $apiErrMsg = is_array($decoded) ? (string)($decoded['error']['message'] ?? '') : '';
     $safeMsg = 'Layanan AI sedang mengalami kendala.';
     if (stripos($apiErrMsg, 'API_KEY') !== false || stripos($apiErrMsg, 'API key') !== false || $httpStatus === 400 || $httpStatus === 403) {
         $safeMsg = 'API Key Gemini tidak valid atau belum memiliki akses pada Google AI Studio.';
+    } elseif ($httpStatus === 404) {
+        $safeMsg = 'Model Gemini yang dipilih tidak tersedia di Google AI Studio.';
     } elseif ($httpStatus === 429) {
         $safeMsg = 'Batas permintaan layanan AI tercapai sementara. Silakan coba lagi sebentar lagi.';
     }

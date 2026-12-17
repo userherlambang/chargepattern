@@ -20,5 +20,5 @@ if (!defined('CP_GEMINI_API_KEY')) {
 }
 
 if (!defined('CP_GEMINI_MODEL')) {
-    define('CP_GEMINI_MODEL', 'gemini-2.5-flash-lite');
+    define('CP_GEMINI_MODEL', 'gemini-3.5-flash-lite');
 }
