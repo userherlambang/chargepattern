@@ -16,23 +16,23 @@ export default function RecommendationSection({ recommendations }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-300 mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-300 mb-2.5">
               <Compass className="w-4 h-4" />
-              <span>Strategic Intelligence &amp; Recommendations</span>
+              <span>Rekomendasi &amp; Temuan Menarik dari Data</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Rekomendasi Lokasi Data &amp; Pola Association Rules
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Rekomendasi Lokasi &amp; Pola Karakteristik SPKLU
             </h2>
-            <p className="text-slate-400 mt-2 text-base">
-              Kami membedakan secara tegas antara <strong>rekomendasi lokasi berbasis agregasi data spasial</strong> dengan <strong>insight pola kemunculan bersama dari algoritma Apriori</strong>.
+            <p className="text-slate-400 mt-2 text-sm sm:text-base leading-relaxed">
+              Informasi dipisahkan antara ringkasan data lokasi wilayah dengan temuan pola kemunculan bersama dari dataset.
             </p>
           </div>
 
           <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-slate-700/70">
             {[
-              { id: 'both', label: 'Tampilkan Keduanya' },
-              { id: 'data', label: 'Berbasis Data Spasial' },
-              { id: 'apriori', label: 'Hasil Apriori Mining' }
+              { id: 'both', label: 'Semua' },
+              { id: 'data', label: 'Data Wilayah' },
+              { id: 'apriori', label: 'Temuan Menarik dari Data' }
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -59,15 +59,15 @@ export default function RecommendationSection({ recommendations }) {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-wider text-sky-300">
-                      Bagian A • Analisis Agregasi Dataset Stasiun
+                      Ringkasan Data Wilayah
                     </span>
-                    <h3 className="font-display text-xl font-bold text-white">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-white">
                       Rekomendasi Lokasi &amp; Profil Wilayah Berdasarkan Data
                     </h3>
                   </div>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-[11px] font-mono text-sky-200">
-                  Sumber: Tabel stations (2.454 SPKLU)
+                  Sumber: Dataset Stasiun SPKLU
                 </span>
               </div>
 
@@ -76,10 +76,10 @@ export default function RecommendationSection({ recommendations }) {
                 <div className="glass-card rounded-2xl p-5">
                   <h4 className="font-display font-bold text-sm text-white mb-1 flex items-center gap-2">
                     <Zap className="w-4 h-4 text-cyan-300" />
-                    <span>Koridor &amp; Provinsi Berdaya Tinggi</span>
+                    <span>Provinsi Berdaya Rata-rata Tinggi</span>
                   </h4>
                   <p className="text-xs text-slate-400 mb-4">
-                    Provinsi (&ge;10 stasiun) dengan rata-rata daya tertinggi, cocok untuk pengisian cepat antar-kota.
+                    Cocok untuk pengisian cepat pada rute antarkota (minimal 10 SPKLU).
                   </p>
                   <div className="space-y-2.5">
                     {highPowerProvs.map((p) => (
@@ -97,10 +97,10 @@ export default function RecommendationSection({ recommendations }) {
                 {/* 2. Wilayah Cakupan Masih Jarang (Peluang Ekspansi) */}
                 <div className="glass-card rounded-2xl p-5">
                   <h4 className="font-display font-bold text-sm text-white mb-1">
-                    Wilayah dengan Kepadatan Rendah (Peluang Ekspansi)
+                    Wilayah Kepadatan Rendah (Peluang Ekspansi)
                   </h4>
                   <p className="text-xs text-slate-400 mb-4">
-                    Provinsi dengan jumlah SPKLU paling sedikit dan jarak antar-stasiun lebih renggang.
+                    Provinsi dengan jumlah stasiun paling sedikit dan jarak antar-SPKLU berjauhan.
                   </p>
                   <div className="space-y-2.5">
                     {lowCovProvs.map((p) => (
@@ -121,7 +121,7 @@ export default function RecommendationSection({ recommendations }) {
                     Profil Daya per Kelompok Lokasi
                   </h4>
                   <p className="text-xs text-slate-400 mb-4">
-                    Perbandingan kapasitas daya rata-rata dan konektor berdasarkan jenis lokasi.
+                    Perbandingan rata-rata daya dan konektor berdasarkan jenis area.
                   </p>
                   <div className="space-y-2">
                     {locProfiles.slice(0, 5).map((lg) => (
@@ -139,7 +139,7 @@ export default function RecommendationSection({ recommendations }) {
             </div>
           )}
 
-          {/* PART 2: Insight Hasil Association Rule Mining (Apriori) */}
+          {/* PART 2: Temuan Menarik dari Data (Analisis Pola SPKLU / Apriori) */}
           {(mode === 'both' || mode === 'apriori') && (
             <div className="glass-panel rounded-3xl p-6 sm:p-8 border-cyan-400/25">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -149,15 +149,15 @@ export default function RecommendationSection({ recommendations }) {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300">
-                      Bagian B • Association Rule Mining (Algoritma Apriori)
+                      Analisis Pola SPKLU
                     </span>
-                    <h3 className="font-display text-xl font-bold text-white">
-                      Pola Kombinasi Atribut &amp; Karakteristik SPKLU (Non-Kausal)
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                      Kombinasi karakteristik SPKLU yang sering ditemukan bersama
                     </h3>
                   </div>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-300/25 text-[11px] font-mono text-cyan-200">
-                  Sumber: Tabel apriori_rules
+                  Temuan Menarik dari Data <span className="text-slate-400">(Apriori)</span>
                 </span>
               </div>
 
@@ -186,10 +186,19 @@ export default function RecommendationSection({ recommendations }) {
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-slate-400">Sup {(ins.support * 100).toFixed(1)}%</span>
-                      <span className="text-white font-semibold">Conf {(ins.confidence * 100).toFixed(1)}%</span>
-                      <span className="text-cyan-300 font-bold">Lift {ins.lift.toFixed(2)}</span>
+                    <div className="pt-3 border-t border-slate-800/80 grid grid-cols-3 gap-2 text-[10.5px] font-mono">
+                      <div>
+                        <span className="block text-slate-500">Muncul (Sup)</span>
+                        <strong className="text-slate-200">{(ins.support * 100).toFixed(1)}%</strong>
+                      </div>
+                      <div>
+                        <span className="block text-slate-500">Pola (Conf)</span>
+                        <strong className="text-white">{(ins.confidence * 100).toFixed(1)}%</strong>
+                      </div>
+                      <div>
+                        <span className="block text-slate-500">Kekuatan (Lift)</span>
+                        <strong className="text-cyan-300">{ins.lift.toFixed(2)}</strong>
+                      </div>
                     </div>
                   </motion.article>
                 ))}

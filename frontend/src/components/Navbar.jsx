@@ -6,9 +6,9 @@ import { getBaseUrl } from '../services/api';
 const NAV_ITEMS = [
   { id: 'hero', label: 'Beranda' },
   { id: 'statistics', label: 'Statistik' },
-  { id: 'showcase', label: 'Kapabilitas' },
+  { id: 'showcase', label: 'Ringkasan Fitur' },
   { id: 'explore', label: 'Explore SPKLU' },
-  { id: 'apriori', label: 'Apriori Insights' },
+  { id: 'apriori', label: 'Temuan Data' },
   { id: 'recommendations', label: 'Rekomendasi' }
 ];
 

@@ -210,16 +210,17 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
         {/* Heading */}
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-300 mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-300 mb-2.5">
               <Cpu className="w-4 h-4" />
-              <span>Data Mining &amp; Association Rule Mining (Apriori)</span>
+              <span>Temuan Menarik dari Data</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Pola Karakteristik Infrastruktur SPKLU
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Analisis Pola SPKLU
             </h2>
-            <p className="text-slate-400 mt-2 text-base">
-              Visualisasi langsung dari hasil pemodelan algoritma Apriori terhadap{' '}
-              <strong className="text-white">{meta?.total_transactions?.toLocaleString('id-ID') ?? '2.454'}</strong> transaksi stasiun di MySQL.
+            <p className="text-slate-400 mt-2 text-sm sm:text-base leading-relaxed">
+              Melihat kombinasi karakteristik SPKLU yang sering ditemukan bersama pada{' '}
+              <strong className="text-white">{meta?.total_transactions?.toLocaleString('id-ID') ?? '2.454'}</strong> stasiun di Indonesia{' '}
+              <span className="text-xs text-slate-500">(metode Apriori)</span>.
             </p>
           </div>
 
@@ -230,7 +231,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl glass-card text-xs font-semibold text-slate-200 hover:text-cyan-300"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Frequent Itemsets CSV</span>
+              <span>Kombinasi Sering (CSV)</span>
             </a>
             <a
               href={`${getBaseUrl()}/database/apriori_association_rules.csv`}
@@ -238,50 +239,56 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl glass-card text-xs font-semibold text-slate-200 hover:text-cyan-300"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Association Rules CSV</span>
+              <span>Hubungan Karakteristik (CSV)</span>
             </a>
           </div>
         </div>
 
-        {/* Scientific Caveat */}
-        <div className="glass-panel rounded-2xl p-4 mb-8 flex items-start gap-3 border-amber-400/30 bg-amber-500/5">
-          <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            <strong className="text-amber-200">Interpretasi Ilmiah:</strong> Nilai <strong>Lift Ratio &gt; 1</strong> menunjukkan asosiasi positif (kemunculan bersama relatif terhadap independensi),{' '}
-            <strong>bukan hubungan sebab-akibat</strong> dan <strong>bukan prediksi status ketersediaan konektor real-time</strong>.
-          </p>
+        {/* Concise Plain-Language Guide */}
+        <div className="glass-panel rounded-2xl p-4 sm:p-5 mb-8 border-amber-400/25 bg-amber-500/5 space-y-2">
+          <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+            <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+            <span>
+              <strong>Cara Membaca Pola:</strong> Angka di bawah menunjukkan ciri-ciri yang sering muncul bersamaan, <strong>bukan hubungan sebab-akibat</strong> dan bukan status konektor kosong real-time.
+            </span>
+          </div>
+          <ul className="grid sm:grid-cols-3 gap-2 pl-6 text-[11.5px] text-slate-400 list-disc">
+            <li><strong className="text-slate-200">Seberapa Sering Kombinasi Muncul</strong> <span className="text-slate-500">(Support)</span>: porsi SPKLU dengan ciri gabungan.</li>
+            <li><strong className="text-slate-200">Seberapa Sering Pola Terjadi</strong> <span className="text-slate-500">(Confidence)</span>: peluang ciri kedua ikut muncul.</li>
+            <li><strong className="text-slate-200">Kekuatan Hubungan Pola</strong> <span className="text-slate-500">(Lift &gt; 1)</span>: ikatan pola lebih kuat dari kebetulan.</li>
+          </ul>
         </div>
 
         {/* Summary KPI + Parameter Controls */}
         <div className="grid lg:grid-cols-12 gap-6 mb-8">
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
             <div className="glass-card rounded-2xl p-5">
-              <div className="text-xs text-slate-400">Frequent Itemsets</div>
+              <div className="text-xs text-slate-300 font-medium">Kombinasi Sering Ditemukan</div>
               <div className="font-mono text-3xl font-bold text-white mt-1">
                 {(summary?.total_itemsets ?? 0).toLocaleString('id-ID')}
               </div>
-              <div className="text-[11px] text-cyan-300 mt-1">Kombinasi item &ge; MinSup</div>
+              <div className="text-[11px] text-cyan-300 mt-1">Frequent Itemsets</div>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <div className="text-xs text-slate-400">Association Rules</div>
+              <div className="text-xs text-slate-300 font-medium">Hubungan Antar Karakteristik</div>
               <div className="font-mono text-3xl font-bold text-cyan-300 mt-1">
                 {(summary?.total_rules ?? 0).toLocaleString('id-ID')}
               </div>
-              <div className="text-[11px] text-slate-400 mt-1">Aturan tervalidasi model</div>
+              <div className="text-[11px] text-slate-400 mt-1">Association Rules</div>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <div className="text-xs text-slate-400">Max Lift Ratio</div>
+              <div className="text-xs text-slate-300 font-medium">Kekuatan Hubungan Pola Tertinggi</div>
               <div className="font-mono text-3xl font-bold text-sky-400 mt-1">
                 {Number(summary?.max_lift ?? 0).toFixed(2)}
               </div>
-              <div className="text-[11px] text-slate-400 mt-1">Asosiasi positif tertinggi</div>
+              <div className="text-[11px] text-slate-400 mt-1">Lift Ratio Maksimum</div>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <div className="text-xs text-slate-400">Rata-rata Confidence</div>
+              <div className="text-xs text-slate-300 font-medium">Rata-rata Seberapa Sering Pola Terjadi</div>
               <div className="font-mono text-3xl font-bold text-white mt-1">
                 {(Number(summary?.avg_confidence ?? 0) * 100).toFixed(1)}%
               </div>
-              <div className="text-[11px] text-slate-400 mt-1">Akurasi kondisional aturan</div>
+              <div className="text-[11px] text-slate-400 mt-1">Confidence Rata-rata</div>
             </div>
           </div>
 
@@ -290,16 +297,16 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-display text-base font-bold text-white flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-cyan-300" />
-                  <span>Tuning Parameter Apriori Live (MySQL)</span>
+                  <span>Atur Sensitivitas Pola (Live MySQL)</span>
                 </h3>
                 <span className="text-[11px] font-mono text-slate-400">
-                  MinSup {meta ? `${(meta.min_support * 100).toFixed(1)}%` : '8%'}
+                  Batas Muncul {meta ? `${(meta.min_support * 100).toFixed(1)}%` : '8%'}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Min Support (%)</label>
+                  <label className="block text-[11px] text-slate-400 mb-1">Min. Kemunculan (%) <span className="text-slate-500">Support</span></label>
                   <input
                     type="number"
                     step="0.5"
@@ -311,7 +318,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Min Confidence (%)</label>
+                  <label className="block text-[11px] text-slate-400 mb-1">Min. Peluang Pola (%) <span className="text-slate-500">Conf</span></label>
                   <input
                     type="number"
                     step="1"
@@ -323,7 +330,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Min Lift Ratio</label>
+                  <label className="block text-[11px] text-slate-400 mb-1">Min. Kekuatan <span className="text-slate-500">Lift</span></label>
                   <input
                     type="number"
                     step="0.05"
@@ -335,14 +342,14 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Max Panjang Item</label>
+                  <label className="block text-[11px] text-slate-400 mb-1">Jumlah Ciri Maks.</label>
                   <select
                     value={maxLen}
                     onChange={(e) => setMaxLen(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-sm font-mono text-white focus:border-cyan-400 focus:outline-none"
                   >
-                    <option value="3">3 Item</option>
-                    <option value="4">4 Item</option>
+                    <option value="3">3 Ciri</option>
+                    <option value="4">4 Ciri</option>
                   </select>
                 </div>
               </div>
@@ -350,7 +357,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-slate-400">
-                Ubah ambang batas untuk menghitung ulang Frequent Itemsets dan Association Rules langsung di server PHP.
+                Ubah nilai di atas untuk menghitung ulang pola dari data stasiun secara langsung.
               </p>
               <button
                 type="submit"
@@ -358,21 +365,21 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-bold text-xs disabled:opacity-60"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>{rerunning ? 'Memproses Model...' : 'Jalankan Ulang Apriori'}</span>
+                <span>{rerunning ? 'Menghitung Pola...' : 'Hitung Ulang Pola'}</span>
               </button>
             </div>
           </form>
         </div>
 
-        {/* 4 Distinct Apriori Visualizations */}
+        {/* 4 Distinct Visualizations */}
         <div className="grid lg:grid-cols-2 gap-6 mb-8">
-          {/* Viz 1: Top 10 Association Rules by Lift */}
+          {/* Viz 1: Top 10 by Lift */}
           <div className="glass-card rounded-3xl p-6">
-            <h3 className="font-display text-lg font-bold text-white mb-1">
-              Top 10 Association Rules Berdasarkan Lift Ratio
+            <h3 className="font-display text-base sm:text-lg font-bold text-white mb-1">
+              10 Hubungan Karakteristik Terkuat
             </h3>
             <p className="text-xs text-slate-400 mb-4">
-              Mengukur kekuatan keterkaitan antar-atribut relatif terhadap kondisi acak
+              Diurutkan berdasarkan Kekuatan Hubungan Pola <span className="text-slate-500">(Lift)</span> tertinggi.
             </p>
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -388,7 +395,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                       color: '#f8fafc',
                       fontSize: '12px'
                     }}
-                    formatter={(val) => [val, 'Lift Ratio']}
+                    formatter={(val) => [val, 'Kekuatan Hubungan (Lift)']}
                     labelFormatter={(_, payload) => payload?.[0]?.payload?.fullRule || ''}
                   />
                   <Bar dataKey="lift" radius={[0, 6, 6, 0]}>
@@ -403,11 +410,11 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
 
           {/* Viz 2: Support vs Confidence Scatter */}
           <div className="glass-card rounded-3xl p-6">
-            <h3 className="font-display text-lg font-bold text-white mb-1">
-              Distribusi Support vs Confidence (Ukuran = Lift)
+            <h3 className="font-display text-base sm:text-lg font-bold text-white mb-1">
+              Frekuensi Kemunculan vs Konsistensi Pola
             </h3>
             <p className="text-xs text-slate-400 mb-4">
-              Peta sebaran aturan asosiasi: semakin kanan semakin sering muncul, semakin atas semakin konsisten
+              Membandingkan seberapa sering kombinasi muncul <span className="text-slate-500">(Support)</span> dan seberapa sering pola terjadi <span className="text-slate-500">(Confidence)</span>.
             </p>
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -416,19 +423,19 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   <XAxis
                     type="number"
                     dataKey="x"
-                    name="Support"
+                    name="Seberapa Sering Muncul"
                     unit="%"
                     tick={{ fill: '#94a3b8', fontSize: 11 }}
                   />
                   <YAxis
                     type="number"
                     dataKey="y"
-                    name="Confidence"
+                    name="Seberapa Sering Pola Terjadi"
                     unit="%"
                     domain={[0, 105]}
                     tick={{ fill: '#94a3b8', fontSize: 11 }}
                   />
-                  <ZAxis type="number" dataKey="z" range={[45, 280]} name="Lift Ratio" />
+                  <ZAxis type="number" dataKey="z" range={[45, 280]} name="Kekuatan Hubungan (Lift)" />
                   <Tooltip
                     cursor={{ strokeDasharray: '3 3' }}
                     content={({ active, payload }) => {
@@ -438,7 +445,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                         <div className="p-3 rounded-xl bg-[#060d1f] border border-cyan-400/40 text-xs max-w-xs shadow-xl">
                           <div className="font-semibold text-white mb-1">{d.rule}</div>
                           <div className="font-mono text-cyan-300">
-                            Support: {d.x}% | Conf: {d.y}% | Lift: {d.z}
+                            Muncul: {d.x}% | Pola Terjadi: {d.y}% | Kekuatan: {d.z}
                           </div>
                         </div>
                       );
@@ -450,13 +457,13 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
             </div>
           </div>
 
-          {/* Viz 3: Top Multi-Item Combinations (Frequent Itemsets) */}
+          {/* Viz 3: Top Multi-Item Combinations */}
           <div className="glass-card rounded-3xl p-6">
-            <h3 className="font-display text-lg font-bold text-white mb-1">
-              Kombinasi Atribut Paling Sering Muncul (Frequent Itemsets &ge; 2)
+            <h3 className="font-display text-base sm:text-lg font-bold text-white mb-1">
+              Kombinasi Karakteristik Paling Sering Muncul
             </h3>
             <p className="text-xs text-slate-400 mb-4">
-              Kombinasi multi-atribut dengan nilai Support tertinggi di seluruh dataset SPKLU
+              Gabungan dua atau lebih ciri SPKLU yang paling banyak ditemukan di dataset <span className="text-slate-500">(Frequent Itemsets)</span>.
             </p>
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -472,7 +479,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                       color: '#f8fafc',
                       fontSize: '12px'
                     }}
-                    formatter={(val, _, props) => [`${val}% (${props.payload.count} stasiun)`, 'Support']}
+                    formatter={(val, _, props) => [`${val}% (${props.payload.count} stasiun)`, 'Seberapa Sering Muncul (Support)']}
                     labelFormatter={(_, payload) => payload?.[0]?.payload?.full || ''}
                   />
                   <Bar dataKey="supportPct" fill="#818cf8" radius={[0, 6, 6, 0]} />
@@ -483,17 +490,17 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
 
           {/* Viz 4: Interactive Attribute Co-occurrence Network Graph */}
           <div className="glass-card rounded-3xl p-6">
-            <h3 className="font-display text-lg font-bold text-white mb-1">
-              Graf Hubungan Antar-Item (Co-Occurrence Network)
+            <h3 className="font-display text-base sm:text-lg font-bold text-white mb-1">
+              Peta Keterkaitan Ciri SPKLU
             </h3>
             <p className="text-xs text-slate-400 mb-2">
-              Arahkan kursor ke simpul atribut untuk melihat keterkaitan asosiasi terkuat berdasarkan Lift Ratio
+              Arahkan kursor ke salah satu ciri untuk melihat hubungan terkuatnya dengan ciri lain.
             </p>
             <CooccurrenceNetworkGraph network={network} />
           </div>
         </div>
 
-        {/* Interactive Explorer Table: Association Rules & Frequent Itemsets */}
+        {/* Interactive Explorer Table */}
         <div className="glass-panel rounded-3xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
             <div className="flex items-center gap-2 p-1 rounded-xl bg-slate-950/80 border border-slate-800">
@@ -504,7 +511,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   activeTab === 'rules' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
-                Association Rules ({rules.length})
+                Hubungan Antar Karakteristik ({rules.length})
               </button>
               <button
                 type="button"
@@ -513,7 +520,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   activeTab === 'itemsets' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
-                Frequent Itemsets ({itemsets.length})
+                Kombinasi Sering Muncul ({itemsets.length})
               </button>
             </div>
 
@@ -524,7 +531,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                   type="text"
                   value={ruleQuery}
                   onChange={(e) => setRuleQuery(e.target.value)}
-                  placeholder="Filter aturan (cth: Daya, Lokasi, Jawa)..."
+                  placeholder="Cari pola (cth: Daya, Lokasi, Jawa)..."
                   className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-xs text-white focus:border-cyan-400 focus:outline-none"
                 />
               </div>
@@ -541,7 +548,7 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
                         : 'bg-slate-900/70 border-slate-700 text-slate-400'
                     }`}
                   >
-                    {k === 0 ? 'Semua' : `${k}-Item`}
+                    {k === 0 ? 'Semua' : `${k} Ciri`}
                   </button>
                 ))}
               </div>
@@ -551,14 +558,14 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
           <div className="overflow-x-auto max-h-[420px] overflow-y-auto rounded-2xl border border-slate-800/90">
             {activeTab === 'rules' ? (
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-slate-900/95 sticky top-0 text-slate-400 uppercase tracking-wider">
+                <thead className="bg-slate-900/95 sticky top-0 text-slate-400 tracking-wide">
                   <tr>
                     <th className="py-3 px-4">#</th>
-                    <th className="py-3 px-4">Antecedent (Jika)</th>
-                    <th className="py-3 px-4">Consequent (Maka)</th>
-                    <th className="py-3 px-4">Support</th>
-                    <th className="py-3 px-4">Confidence</th>
-                    <th className="py-3 px-4">Lift Ratio</th>
+                    <th className="py-3 px-4">Jika Memiliki Ciri</th>
+                    <th className="py-3 px-4">Sering Disertai Ciri</th>
+                    <th className="py-3 px-4">Seberapa Sering Kombinasi Muncul <span className="block text-[10px] font-normal text-slate-500">(Support)</span></th>
+                    <th className="py-3 px-4">Seberapa Sering Pola Terjadi <span className="block text-[10px] font-normal text-slate-500">(Confidence)</span></th>
+                    <th className="py-3 px-4">Kekuatan Hubungan Pola <span className="block text-[10px] font-normal text-slate-500">(Lift)</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
@@ -584,13 +591,13 @@ export default function AprioriInsightsSection({ aprioriData, onRerunApriori, re
               </table>
             ) : (
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-slate-900/95 sticky top-0 text-slate-400 uppercase tracking-wider">
+                <thead className="bg-slate-900/95 sticky top-0 text-slate-400 tracking-wide">
                   <tr>
                     <th className="py-3 px-4">#</th>
-                    <th className="py-3 px-4">Kombinasi Item (Frequent Itemset)</th>
-                    <th className="py-3 px-4">Panjang</th>
+                    <th className="py-3 px-4">Kombinasi Karakteristik <span className="text-[10px] font-normal text-slate-500">(Frequent Itemset)</span></th>
+                    <th className="py-3 px-4">Jumlah Ciri</th>
                     <th className="py-3 px-4">Jumlah Stasiun</th>
-                    <th className="py-3 px-4">Support</th>
+                    <th className="py-3 px-4">Seberapa Sering Muncul <span className="text-[10px] font-normal text-slate-500">(Support)</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">

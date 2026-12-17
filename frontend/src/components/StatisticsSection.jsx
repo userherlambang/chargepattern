@@ -105,16 +105,16 @@ export default function StatisticsSection({ overview, loading }) {
     <section id="statistics" ref={sectionRef} className="relative py-24 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Heading */}
-        <div className="stat-reveal max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-300 mb-3">
+        <div className="stat-reveal max-w-2xl mb-10">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-300 mb-2.5">
             <Zap className="w-4 h-4" />
-            <span>National EV Telemetry</span>
+            <span>Statistik Infrastruktur EV</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Skala Infrastruktur SPKLU Indonesia dalam Angka Nyata
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Ringkasan Data SPKLU Indonesia
           </h2>
-          <p className="text-slate-400 mt-3 text-base">
-            Seluruh angka dihitung langsung dari <code>spklu_stations.csv</code> melalui database MySQL. Jumlah charger dan konektor dipisahkan sesuai kolom dataset.
+          <p className="text-slate-400 mt-2 text-sm sm:text-base leading-relaxed">
+            Angka di bawah dihitung langsung dari dataset resmi SPKLU. Jumlah unit charger dan port konektor ditampilkan terpisah sesuai data stasiun.
           </p>
         </div>
 

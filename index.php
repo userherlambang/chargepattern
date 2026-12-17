@@ -7,6 +7,7 @@ cp_get_user_token();
 $distCss = cp_url('dist/assets/chargepattern.css');
 $distJs = cp_url('dist/assets/chargepattern.js');
 $apiUrl = cp_url('proses/api.php');
+$assistantUrl = cp_url('proses/assistant.php');
 $modelUrl = cp_url('dist/models/tesla-model-x.fbx');
 ?>
 <!DOCTYPE html>
@@ -17,12 +18,13 @@ $modelUrl = cp_url('dist/models/tesla-model-x.fbx');
     <title>ChargePattern – Smart Electric Vehicle Charging Intelligence Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= cp_e($distCss) ?>">
     <script>
         window.__CP_CONFIG__ = <?= json_encode([
             'baseUrl' => BASE_URL,
             'apiUrl' => $apiUrl,
+            'assistantUrl' => $assistantUrl,
             'modelUrl' => $modelUrl,
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
     </script>

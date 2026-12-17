@@ -544,7 +544,7 @@ if ($action === 'recommendations') {
             'support' => (float)$r['support'],
             'confidence' => (float)$r['confidence'],
             'lift' => (float)$r['lift'],
-            'narrative' => "Sebanyak {$supPct}% dari total SPKLU mencatat kemunculan bersama \"{$r['antecedents']}\" dengan \"{$r['consequents']}\". Pada stasiun berciri \"{$r['antecedents']}\", {$confPct}% di antaranya juga memiliki \"{$r['consequents']}\" (Lift {$liftVal} > 1, asosiasi positif non-kausal).",
+            'narrative' => "Sekitar {$supPct}% dari seluruh SPKLU memiliki gabungan ciri \"{$r['antecedents']}\" dan \"{$r['consequents']}\". Saat ciri pertama ditemukan, {$confPct}% stasiun juga memiliki ciri kedua (kekuatan hubungan {$liftVal}, bukan hubungan sebab-akibat).",
         ];
     }
 

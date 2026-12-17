@@ -87,4 +87,86 @@
         btn.disabled = false;
       });
   });
+
+  // ChargePattern Assistant (PHP Multi-Page Widget)
+  const aiBox = document.getElementById('cpAiBox');
+  const aiToggle = document.getElementById('cpAiToggle');
+  const aiClose = document.getElementById('cpAiClose');
+  const aiForm = document.getElementById('cpAiForm');
+  const aiInput = document.getElementById('cpAiInput');
+  const aiSend = document.getElementById('cpAiSend');
+  const aiMsgs = document.getElementById('cpAiMsgs');
+  const aiChips = document.getElementById('cpAiChips');
+  const aiHistory = [];
+
+  if (aiBox && aiToggle && aiForm && aiMsgs) {
+    const toggleAi = function (forceOpen) {
+      const open = typeof forceOpen === 'boolean' ? forceOpen : !aiBox.classList.contains('open');
+      aiBox.classList.toggle('open', open);
+      aiBox.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open && aiInput) aiInput.focus();
+    };
+
+    aiToggle.addEventListener('click', function () { toggleAi(); });
+    if (aiClose) aiClose.addEventListener('click', function () { toggleAi(false); });
+
+    const appendMsg = function (text, cls) {
+      const div = document.createElement('div');
+      div.className = 'cp-ai-msg ' + cls;
+      div.textContent = text;
+      aiMsgs.appendChild(div);
+      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+      return div;
+    };
+
+    const sendAi = function (text) {
+      const q = (text || '').trim();
+      if (!q) return;
+      if (aiChips) aiChips.style.display = 'none';
+      appendMsg(q, 'user');
+      aiInput.value = '';
+      aiInput.disabled = true;
+      aiSend.disabled = true;
+      const loadingEl = appendMsg('Menyiapkan jawaban...', 'bot');
+
+      const base = (window.CP_BASE_URL || '').replace(/\/+$/, '');
+      fetch(base + '/proses/assistant.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: q, history: aiHistory.slice(-6) })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          loadingEl.remove();
+          if (!data || !data.ok) {
+            appendMsg((data && data.error) || 'Layanan AI gagal merespons.', 'err');
+            return;
+          }
+          appendMsg(data.reply, 'bot');
+          aiHistory.push({ role: 'user', text: q }, { role: 'model', text: data.reply });
+        })
+        .catch(function () {
+          loadingEl.remove();
+          appendMsg('Gagal terhubung ke server ChargePattern Assistant.', 'err');
+        })
+        .finally(function () {
+          aiInput.disabled = false;
+          aiSend.disabled = false;
+          aiInput.focus();
+        });
+    };
+
+    aiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendAi(aiInput.value);
+    });
+
+    if (aiChips) {
+      aiChips.addEventListener('click', function (e) {
+        const chip = e.target.closest('.cp-ai-chip');
+        if (chip) sendAi(chip.getAttribute('data-q'));
+      });
+    }
+  }
 })();

@@ -58,10 +58,14 @@ function cp_import_stations_csv(mysqli $conn, string $csvPath): array {
     $conn->begin_transaction();
     try {
         $conn->query("SET FOREIGN_KEY_CHECKS = 0");
-        $conn->query("TRUNCATE TABLE stations");
+        $conn->query("DELETE FROM stations");
         $conn->query("SET FOREIGN_KEY_CHECKS = 1");
 
-        $sql = "INSERT INTO stations (
+        $escStr = static fn(string $v): string => "'" . $conn->real_escape_string($v) . "'";
+        $escNullInt = static fn($v): string => ($v === null ? 'NULL' : (string)(int)$v);
+        $escNullFloat = static fn($v): string => ($v === null ? 'NULL' : number_format((float)$v, 7, '.', ''));
+
+        $insertPrefix = "INSERT INTO stations (
             station_id, location_name, address, provider_type, operator_brand,
             location_type, location_group, province_name, bps_province_code,
             regency_city_raw, regency_city_clean, admin_level, bps_regency_code,
@@ -73,13 +77,9 @@ function cp_import_stations_csv(mysqli $conn, string $csvPath): array {
             stations_within_1km_ids, stations_within_3km, stations_within_3km_names,
             stations_within_3km_ids, stations_within_5km, stations_within_5km_names,
             stations_within_5km_ids, local_density_1km, local_density_3km, local_density_5km
-        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        ) VALUES ";
 
-        $stmt = $conn->prepare($sql);
-        if (!$stmt) {
-            throw new RuntimeException('Prepare statement gagal: ' . $conn->error);
-        }
-
+        $batch = [];
         $imported = 0;
         while (($row = fgetcsv($fp)) !== false) {
             if (count($row) < 10) {
@@ -90,78 +90,79 @@ function cp_import_stations_csv(mysqli $conn, string $csvPath): array {
                 continue;
             }
 
-            $locationName = $getVal($row, 'location_name');
-            $address = $getVal($row, 'address');
-            $providerType = $getVal($row, 'provider_type');
-            $operatorBrand = $getVal($row, 'operator_brand');
-            $locationType = $getVal($row, 'location_type');
-            $locationGroup = $getVal($row, 'location_group');
-            $provinceName = $getVal($row, 'province_name');
-            $bpsProv = $getVal($row, 'bps_province_code');
-            $regRaw = $getVal($row, 'regency_city_raw');
-            $regClean = $getVal($row, 'regency_city_clean');
-            $adminLevel = $getVal($row, 'admin_level');
-            $bpsReg = $getVal($row, 'bps_regency_code');
-
             $latRaw = $getVal($row, 'latitude');
             $lngRaw = $getVal($row, 'longitude');
             $latitude = ($latRaw === '') ? null : (float)$latRaw;
             $longitude = ($lngRaw === '') ? null : (float)$lngRaw;
 
-            $powerKw = (float)$getVal($row, 'station_power_kW', 0);
-            $powerTier = $getVal($row, 'station_power_tier');
-            $typeSource = $getVal($row, 'type_charge_source');
-            $nBoxes = (int)$getVal($row, 'n_chargerboxes', 0);
-            $totChargers = (int)$getVal($row, 'total_chargers', 0);
-            $totConn = (int)$getVal($row, 'total_connectors', 0);
-            $maxBoxKw = (float)$getVal($row, 'max_box_power_kW', 0);
-            $boxTypes = $getVal($row, 'box_types');
-            $statusActive = (int)$getVal($row, 'status_active', 1);
-
             $clusterIdRaw = $getVal($row, 'colocation_cluster_id');
             $clusterId = ($clusterIdRaw === '') ? null : (int)$clusterIdRaw;
-            $clusterSize = (int)$getVal($row, 'colocation_cluster_size', 1);
-            $qualityFlags = $getVal($row, 'quality_flags');
-            $mergedIds = $getVal($row, 'merged_from_station_ids');
-            $nMerged = (int)$getVal($row, 'n_merged', 1);
-            $nearestKm = (float)$getVal($row, 'nearest_road_km', 0);
             $nearestIdRaw = $getVal($row, 'nearest_road_station_id');
             $nearestId = ($nearestIdRaw === '') ? null : (int)$nearestIdRaw;
-            $nearestName = $getVal($row, 'nearest_road_station_name');
 
-            $w1 = (int)$getVal($row, 'stations_within_1km', 0);
-            $w1n = $getVal($row, 'stations_within_1km_names');
-            $w1i = $getVal($row, 'stations_within_1km_ids');
-            $w3 = (int)$getVal($row, 'stations_within_3km', 0);
-            $w3n = $getVal($row, 'stations_within_3km_names');
-            $w3i = $getVal($row, 'stations_within_3km_ids');
-            $w5 = (int)$getVal($row, 'stations_within_5km', 0);
-            $w5n = $getVal($row, 'stations_within_5km_names');
-            $w5i = $getVal($row, 'stations_within_5km_ids');
-
-            $ld1 = (float)$getVal($row, 'local_density_1km', 0);
-            $ld3 = (float)$getVal($row, 'local_density_3km', 0);
-            $ld5 = (float)$getVal($row, 'local_density_5km', 0);
-
-            $stmt->bind_param(
-                'issssssssssssdddssiiidsiiissidisissississddd',
-                $stationId, $locationName, $address, $providerType, $operatorBrand,
-                $locationType, $locationGroup, $provinceName, $bpsProv,
-                $regRaw, $regClean, $adminLevel, $bpsReg,
-                $latitude, $longitude, $powerKw, $powerTier, $typeSource,
-                $nBoxes, $totChargers, $totConn, $maxBoxKw, $boxTypes,
-                $statusActive, $clusterId, $clusterSize, $qualityFlags,
-                $mergedIds, $nMerged, $nearestKm, $nearestId,
-                $nearestName, $w1, $w1n,
-                $w1i, $w3, $w3n,
-                $w3i, $w5, $w5n,
-                $w5i, $ld1, $ld3, $ld5
-            );
-            $stmt->execute();
+            $vals = [
+                (string)$stationId,
+                $escStr($getVal($row, 'location_name')),
+                $escStr($getVal($row, 'address')),
+                $escStr($getVal($row, 'provider_type')),
+                $escStr($getVal($row, 'operator_brand')),
+                $escStr($getVal($row, 'location_type')),
+                $escStr($getVal($row, 'location_group')),
+                $escStr($getVal($row, 'province_name')),
+                $escStr($getVal($row, 'bps_province_code')),
+                $escStr($getVal($row, 'regency_city_raw')),
+                $escStr($getVal($row, 'regency_city_clean')),
+                $escStr($getVal($row, 'admin_level')),
+                $escStr($getVal($row, 'bps_regency_code')),
+                $escNullFloat($latitude),
+                $escNullFloat($longitude),
+                number_format((float)$getVal($row, 'station_power_kW', 0), 2, '.', ''),
+                $escStr($getVal($row, 'station_power_tier')),
+                $escStr($getVal($row, 'type_charge_source')),
+                (string)(int)$getVal($row, 'n_chargerboxes', 0),
+                (string)(int)$getVal($row, 'total_chargers', 0),
+                (string)(int)$getVal($row, 'total_connectors', 0),
+                number_format((float)$getVal($row, 'max_box_power_kW', 0), 2, '.', ''),
+                $escStr($getVal($row, 'box_types')),
+                (string)(int)$getVal($row, 'status_active', 1),
+                $escNullInt($clusterId),
+                (string)(int)$getVal($row, 'colocation_cluster_size', 1),
+                $escStr($getVal($row, 'quality_flags')),
+                $escStr($getVal($row, 'merged_from_station_ids')),
+                (string)(int)$getVal($row, 'n_merged', 1),
+                number_format((float)$getVal($row, 'nearest_road_km', 0), 2, '.', ''),
+                $escNullInt($nearestId),
+                $escStr($getVal($row, 'nearest_road_station_name')),
+                (string)(int)$getVal($row, 'stations_within_1km', 0),
+                $escStr($getVal($row, 'stations_within_1km_names')),
+                $escStr($getVal($row, 'stations_within_1km_ids')),
+                (string)(int)$getVal($row, 'stations_within_3km', 0),
+                $escStr($getVal($row, 'stations_within_3km_names')),
+                $escStr($getVal($row, 'stations_within_3km_ids')),
+                (string)(int)$getVal($row, 'stations_within_5km', 0),
+                $escStr($getVal($row, 'stations_within_5km_names')),
+                $escStr($getVal($row, 'stations_within_5km_ids')),
+                number_format((float)$getVal($row, 'local_density_1km', 0), 2, '.', ''),
+                number_format((float)$getVal($row, 'local_density_3km', 0), 2, '.', ''),
+                number_format((float)$getVal($row, 'local_density_5km', 0), 2, '.', ''),
+            ];
+            $batch[] = '(' . implode(',', $vals) . ')';
             $imported++;
+
+            if (count($batch) >= 100) {
+                if (!$conn->query($insertPrefix . implode(',', $batch))) {
+                    throw new RuntimeException('Batch insert stations gagal: ' . $conn->error);
+                }
+                $batch = [];
+            }
         }
 
-        $stmt->close();
+        if (!empty($batch)) {
+            if (!$conn->query($insertPrefix . implode(',', $batch))) {
+                throw new RuntimeException('Batch insert stations terakhir gagal: ' . $conn->error);
+            }
+        }
+
         $conn->commit();
         fclose($fp);
 

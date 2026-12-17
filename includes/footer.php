@@ -56,6 +56,34 @@
 
 <div id="cpToast" class="cp-toast" role="status" aria-live="polite"></div>
 
+<div class="cp-ai-root" id="cpAiRoot">
+    <div class="cp-ai-box" id="cpAiBox" aria-hidden="true">
+        <div class="cp-ai-head">
+            <div>
+                <strong>ChargePattern Assistant</strong>
+                <small>Asisten SPKLU &amp; Analisis Data</small>
+            </div>
+            <button type="button" class="cp-ai-close" id="cpAiClose" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="cp-ai-msgs" id="cpAiMsgs">
+            <div class="cp-ai-msg bot">Halo! Saya ChargePattern Assistant. Tanya saya tentang pencarian SPKLU, data stasiun, atau cara membaca Analisis Pola SPKLU.</div>
+            <div class="cp-ai-chips" id="cpAiChips">
+                <button type="button" class="cp-ai-chip" data-q="Bagaimana cara mencari SPKLU terdekat?">Bagaimana cara mencari SPKLU terdekat?</button>
+                <button type="button" class="cp-ai-chip" data-q="Apa arti Support, Confidence, dan Lift dengan contoh sederhana?">Apa arti Support, Confidence, dan Lift dengan contoh sederhana?</button>
+                <button type="button" class="cp-ai-chip" data-q="Provinsi mana yang memiliki SPKLU terbanyak?">Provinsi mana yang memiliki SPKLU terbanyak?</button>
+                <button type="button" class="cp-ai-chip" data-q="Apakah website menampilkan status konektor kosong real-time?">Apakah website menampilkan status konektor kosong real-time?</button>
+            </div>
+        </div>
+        <form class="cp-ai-form" id="cpAiForm">
+            <input type="text" id="cpAiInput" placeholder="Tulis pertanyaan Anda..." maxlength="500" autocomplete="off">
+            <button type="submit" id="cpAiSend">Kirim</button>
+        </form>
+    </div>
+    <button type="button" class="cp-ai-fab" id="cpAiToggle">
+        <span>&#10024; ChargePattern Assistant</span>
+    </button>
+</div>
+
 <?php if ($useLeaflet): ?>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>

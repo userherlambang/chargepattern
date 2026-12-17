@@ -1,0 +1,10 @@
+# File rahasia / API key lokal (jangan upload ke GitHub)
+config/ai.local.php
+.env
+.env.*
+
+# Cache & file sementara
+frontend/.vite/
+*.log
+.DS_Store
+Thumbs.db

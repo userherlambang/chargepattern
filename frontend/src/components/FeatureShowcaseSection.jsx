@@ -7,39 +7,32 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FEATURES = [
   {
-    tag: '01 / Geospatial Exploration',
-    title: 'Peta Interaktif & Navigasi Langsung',
-    desc: 'Eksplorasi seluruh koordinat SPKLU Indonesia dengan filter provinsi, kota, daya pengisian, dan rute langsung ke Google Maps.',
-    metric: 'Koordinat Lat/Lng Terverifikasi',
+    tag: '01 / Peta & Pencarian',
+    title: 'Cari Lokasi & Rute Cepat',
+    desc: 'Filter SPKLU berdasarkan provinsi, kota, dan daya pengisian. Buka rute Google Maps hanya dengan satu klik.',
+    metric: 'Peta OpenStreetMap HTTPS',
     icon: Compass
   },
   {
-    tag: '02 / Apriori Mining Engine',
-    title: 'Association Rule Mining Dinamis',
-    desc: 'Analisis pola kemunculan bersama antar-atribut daya, lokasi, penyedia, dan kepadatan dengan ambang Support, Confidence, dan Lift yang dapat diatur.',
-    metric: 'Frequent Itemsets & Lift Ratio',
+    tag: '02 / Analisis Pola SPKLU',
+    title: 'Temukan Kebiasaan Atribut',
+    desc: 'Mengenali ciri stasiun yang sering hadir bersamaan, seperti kapasitas daya dan jenis lokasi, menggunakan algoritma Apriori.',
+    metric: 'Parameter dapat diatur',
     icon: Network
   },
   {
-    tag: '03 / Hardware Integrity',
-    title: 'Pemisahan Charger & Konektor',
-    desc: 'Menampilkan total_chargers dan total_connectors secara terpisah sesuai data stasiun karena satu unit charger dapat memiliki beberapa port konektor.',
-    metric: 'n_chargerboxes • chargers • connectors',
+    tag: '03 / Data Perangkat Akurat',
+    title: 'Charger & Konektor Terpisah',
+    desc: 'Membedakan jumlah unit charger dan total port konektor sesuai dataset agar informasi teknis tetap akurat.',
+    metric: 'Charger • Konektor • Daya kW',
     icon: Layers
   },
   {
-    tag: '04 / Local Density Radar',
-    title: 'Analisis Kepadatan Radius 1–5 km',
-    desc: 'Mengukur klaster stasiun terdekat dalam radius 1 km, 3 km, dan 5 km untuk membedakan koridor padat dan area yang masih jarang.',
-    metric: 'Nearest Road & Cluster Radius',
+    tag: '04 / Kepadatan Wilayah',
+    title: 'Deteksi Area Padat & Jarang',
+    desc: 'Memantau jumlah SPKLU sekitar dalam radius 1–5 km untuk melihat wilayah yang padat maupun yang butuh ekspansi.',
+    metric: 'Radius 1 km, 3 km, 5 km',
     icon: Radar
-  },
-  {
-    tag: '05 / Scientific Transparency',
-    title: 'Interpretasi Non-Kausal & Jujur',
-    desc: 'Lift > 1 dimaknai sebagai asosiasi positif relatif terhadap independensi, bukan sebab-akibat dan bukan status ketersediaan konektor real-time.',
-    metric: 'Strict Data Disclaimer',
-    icon: ShieldCheck
   }
 ];
 
@@ -85,14 +78,14 @@ export default function FeatureShowcaseSection() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs font-mono uppercase tracking-widest text-cyan-300 mb-2">
-              Platform Capabilities
+              Fitur Utama Platform
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Arsitektur Kecerdasan Pengisian Kendaraan Listrik
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Apa yang Bisa Anda Lakukan di ChargePattern
             </h2>
           </div>
           <p className="text-sm text-slate-400 max-w-md">
-            Gulir ke bawah pada desktop untuk menjelajahi modul-modul utama ChargePattern secara horizontal.
+            Gulir ke bawah pada desktop untuk meninjau modul pencarian dan analitik secara ringkas.
           </p>
         </div>
       </div>

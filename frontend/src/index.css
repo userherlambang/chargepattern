@@ -8,12 +8,16 @@
   html {
     background-color: #030712;
     color: #f1f5f9;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
   body {
     overflow-x: hidden;
     background: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 }
 
@@ -66,10 +70,10 @@
   background: #0ea5e9;
 }
 
-/* Leaflet Dark Theme Integration */
+/* Leaflet Light Map Integration */
 .leaflet-container {
-  background: #060d1f;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #e2e8f0;
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 .leaflet-container img,
@@ -78,20 +82,16 @@
   max-height: none !important;
 }
 
-.cp-osm-dark .leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
-}
-
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #0b1633;
-  color: #f8fafc;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.7);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
 }
 
 .leaflet-popup-close-button {
-  color: #94a3b8 !important;
+  color: #475569 !important;
 }
 
 /* Subtle electric pulse animation */

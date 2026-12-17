@@ -17,6 +17,7 @@ import FavoritesModal from './components/FavoritesModal';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import Tesla3DStage from './components/Tesla3DStage';
+import AssistantChat from './components/AssistantChat';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -252,6 +253,8 @@ export default function App() {
           }
         }}
       />
+
+      <AssistantChat />
 
       <StationDetailModal
         stationId={selectedStationId}

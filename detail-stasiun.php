@@ -218,8 +218,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const lng = <?= json_encode((float)$station['longitude']) ?>;
   if (typeof L !== 'undefined' && lat && lng) {
     const map = L.map('detailStationMap').setView([lat, lng], 14);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
     }).addTo(map);
 
     L.circle([lat, lng], { radius: 1000, color: '#059669', fillColor: '#10b981', fillOpacity: 0.12, weight: 1.5 }).addTo(map);

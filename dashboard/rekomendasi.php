@@ -36,9 +36,7 @@ function cp_translate_rule_insight(array $rule): string {
     $sup = number_format((float)$rule['support'] * 100, 1);
     $lift = number_format((float)$rule['lift'], 2);
 
-    return "Pada {$sup}% dari seluruh SPKLU di dataset, kombinasi atribut \"{$ant}\" muncul bersamaan dengan \"{$con}\". "
-         . "Ketika stasiun memiliki karakteristik \"{$ant}\", sebesar {$conf}% di antaranya juga tercatat memiliki \"{$con}\" "
-         . "(Lift {$lift} &gt; 1, menunjukkan asosiasi positif relatif terhadap asumsi independensi, bukan hubungan sebab-akibat).";
+    return "Sekitar {$sup}% dari seluruh SPKLU memiliki gabungan ciri \"{$ant}\" dan \"{$con}\". Saat ciri pertama ditemukan, {$conf}% stasiun juga memiliki ciri kedua (kekuatan hubungan {$lift}, bukan hubungan sebab-akibat).";
 }
 
 $groupedInsights = [
@@ -72,9 +70,9 @@ include dirname(__DIR__) . '/includes/header.php';
 <section class="page-header">
     <div class="container page-header-row">
         <div>
-            <span class="page-eyebrow">Insight Berbasis Model Apriori</span>
-            <h1>Rekomendasi &amp; Pemahaman Infrastruktur SPKLU</h1>
-            <p>Terjemahan aturan asosiasi yang benar-benar dihasilkan model Apriori untuk membantu pengelola, peneliti, dan calon investor memahami pola karakteristik SPKLU.</p>
+            <span class="page-eyebrow">Temuan Menarik dari Data</span>
+            <h1>Analisis Pola SPKLU &amp; Rekomendasi Wilayah</h1>
+            <p>Kombinasi karakteristik SPKLU yang sering ditemukan bersama untuk membantu memahami sebaran infrastruktur.</p>
         </div>
         <a href="<?= cp_e(cp_url('dashboard/apriori.php')) ?>" class="btn btn-outline">Eksplorasi Semua Aturan &rarr;</a>
     </div>
@@ -123,9 +121,9 @@ include dirname(__DIR__) . '/includes/header.php';
                         </div>
 
                         <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;">
-                            <span>Support: <strong class="mono"><?= number_format((float)$r['support'] * 100, 1) ?>%</strong></span>
-                            <span>Confidence: <strong class="mono"><?= number_format((float)$r['confidence'] * 100, 1) ?>%</strong></span>
-                            <span>Lift: <strong class="mono" style="color:var(--primary-dark);"><?= number_format((float)$r['lift'], 2) ?></strong></span>
+                            <span>Seberapa Sering Muncul <small>(Support)</small>: <strong class="mono"><?= number_format((float)$r['support'] * 100, 1) ?>%</strong></span>
+                            <span>Seberapa Sering Pola Terjadi <small>(Confidence)</small>: <strong class="mono"><?= number_format((float)$r['confidence'] * 100, 1) ?>%</strong></span>
+                            <span>Kekuatan Hubungan <small>(Lift)</small>: <strong class="mono" style="color:var(--primary-dark);"><?= number_format((float)$r['lift'], 2) ?></strong></span>
                         </div>
                     </article>
                     <?php endforeach; ?>

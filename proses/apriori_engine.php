@@ -305,48 +305,62 @@ function cp_run_apriori(mysqli $conn, float $minSupport = 0.08, float $minConfid
         return $b['support'] <=> $a['support'];
     });
 
-    // Store into MySQL
+    // Store into MySQL (batched multi-row inserts for fast shared-hosting performance)
     $conn->begin_transaction();
     try {
-        $conn->query("TRUNCATE TABLE apriori_frequent_itemsets");
-        $conn->query("TRUNCATE TABLE apriori_rules");
+        $conn->query("DELETE FROM apriori_frequent_itemsets");
+        $conn->query("DELETE FROM apriori_rules");
 
-        $stmtItem = $conn->prepare("
-            INSERT INTO apriori_frequent_itemsets (itemset, items_json, item_count, support_count, support)
-            VALUES (?, ?, ?, ?, ?)
-        ");
+        $escStr = static fn(string $v): string => "'" . $conn->real_escape_string($v) . "'";
+
+        $itemBatch = [];
+        $itemPrefix = "INSERT INTO apriori_frequent_itemsets (itemset, items_json, item_count, support_count, support) VALUES ";
         foreach ($frequentByKey as $entry) {
             $label = implode(' + ', $entry['items']);
-            $json = json_encode($entry['items'], JSON_UNESCAPED_UNICODE);
+            $json = json_encode($entry['items'], JSON_UNESCAPED_UNICODE) ?: '[]';
             $len = count($entry['items']);
             $cnt = (int)$entry['count'];
-            $sup = (float)$entry['support'];
-            $stmtItem->bind_param('ssiid', $label, $json, $len, $cnt, $sup);
-            $stmtItem->execute();
+            $sup = number_format((float)$entry['support'], 5, '.', '');
+            $itemBatch[] = '(' . $escStr($label) . ',' . $escStr($json) . ',' . $len . ',' . $cnt . ',' . $sup . ')';
+            if (count($itemBatch) >= 100) {
+                if (!$conn->query($itemPrefix . implode(',', $itemBatch))) {
+                    throw new RuntimeException('Batch insert itemsets gagal: ' . $conn->error);
+                }
+                $itemBatch = [];
+            }
         }
-        $stmtItem->close();
+        if (!empty($itemBatch)) {
+            if (!$conn->query($itemPrefix . implode(',', $itemBatch))) {
+                throw new RuntimeException('Batch insert itemsets gagal: ' . $conn->error);
+            }
+        }
 
-        $stmtRule = $conn->prepare("
-            INSERT INTO apriori_rules
-            (antecedents, consequents, antecedent_support, consequent_support, support, confidence, lift, leverage, conviction)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ");
+        $ruleBatch = [];
+        $rulePrefix = "INSERT INTO apriori_rules (antecedents, consequents, antecedent_support, consequent_support, support, confidence, lift, leverage, conviction) VALUES ";
         foreach ($rules as $r) {
-            $stmtRule->bind_param(
-                'ssddddddd',
-                $r['antecedents'],
-                $r['consequents'],
-                $r['antecedent_support'],
-                $r['consequent_support'],
-                $r['support'],
-                $r['confidence'],
-                $r['lift'],
-                $r['leverage'],
-                $r['conviction']
-            );
-            $stmtRule->execute();
+            $ruleBatch[] = '(' . implode(',', [
+                $escStr($r['antecedents']),
+                $escStr($r['consequents']),
+                number_format((float)$r['antecedent_support'], 5, '.', ''),
+                number_format((float)$r['consequent_support'], 5, '.', ''),
+                number_format((float)$r['support'], 5, '.', ''),
+                number_format((float)$r['confidence'], 5, '.', ''),
+                number_format((float)$r['lift'], 5, '.', ''),
+                number_format((float)$r['leverage'], 5, '.', ''),
+                number_format((float)$r['conviction'], 5, '.', ''),
+            ]) . ')';
+            if (count($ruleBatch) >= 100) {
+                if (!$conn->query($rulePrefix . implode(',', $ruleBatch))) {
+                    throw new RuntimeException('Batch insert rules gagal: ' . $conn->error);
+                }
+                $ruleBatch = [];
+            }
         }
-        $stmtRule->close();
+        if (!empty($ruleBatch)) {
+            if (!$conn->query($rulePrefix . implode(',', $ruleBatch))) {
+                throw new RuntimeException('Batch insert rules gagal: ' . $conn->error);
+            }
+        }
 
         $stmtMeta = $conn->prepare("
             REPLACE INTO apriori_meta (id, total_transactions, min_support, min_confidence, min_lift, generated_at)

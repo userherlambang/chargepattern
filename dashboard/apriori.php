@@ -69,11 +69,11 @@ include dirname(__DIR__) . '/includes/header.php';
 <section class="page-header">
     <div class="container page-header-row">
         <div>
-            <span class="page-eyebrow">Data Mining &amp; Association Rules</span>
-            <h1>Analisis Pola Infrastruktur dengan Algoritma Apriori</h1>
-            <p>Menemukan kombinasi atribut SPKLU yang sering muncul bersamaan (<em>Frequent Itemsets</em>) serta aturan asosiasi berdasarkan Support, Confidence, dan Lift.</p>
+            <span class="page-eyebrow">Temuan Menarik dari Data</span>
+            <h1>Analisis Pola SPKLU</h1>
+            <p>Kombinasi karakteristik SPKLU yang sering ditemukan bersama pada dataset stasiun (metode Apriori).</p>
         </div>
-        <a href="<?= cp_e(cp_url('dashboard/rekomendasi.php')) ?>" class="btn btn-primary">Lihat Rekomendasi Infrastruktur &rarr;</a>
+        <a href="<?= cp_e(cp_url('dashboard/rekomendasi.php')) ?>" class="btn btn-primary">Lihat Rekomendasi &rarr;</a>
     </div>
 </section>
 
@@ -81,7 +81,7 @@ include dirname(__DIR__) . '/includes/header.php';
     <div class="container">
         <div class="alert alert-info" style="margin-bottom:18px;">
             <div>
-                <strong>Makna &amp; Batasan Model Apriori:</strong> Algoritma Apriori menggali pola ko-okurensi antaratribut stasiun (daya, lokasi, penyedia, jumlah charger/konektor, wilayah, kepadatan 5 km). Nilai <strong>Lift &gt; 1</strong> menunjukkan asosiasi positif relatif terhadap asumsi independensi, <strong>bukan hubungan sebab-akibat</strong> dan <strong>bukan prediksi status ketersediaan konektor</strong>.
+                <strong>Cara Membaca Pola:</strong> Angka berikut menunjukkan kombinasi ciri SPKLU yang sering muncul bersama. Nilai <strong>Kekuatan Hubungan Pola (Lift) &gt; 1</strong> menandakan keterkaitan positif, <strong>bukan hubungan sebab-akibat</strong> dan bukan status konektor real-time.
             </div>
         </div>
 
@@ -104,14 +104,14 @@ include dirname(__DIR__) . '/includes/header.php';
                 <div class="kpi-sub">Minimum Support: <?= $curSupPct ?>%</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">Association Rules</div>
+                <div class="kpi-label">Hubungan Antar Karakteristik</div>
                 <div class="kpi-value"><?= cp_format_num($totalRules) ?></div>
-                <div class="kpi-sub">Min Conf: <?= $curConfPct ?>% | Min Lift: <?= $curLift ?></div>
+                <div class="kpi-sub">Association Rules (Min Conf: <?= $curConfPct ?>% | Min Lift: <?= $curLift ?>)</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">Lift Tertinggi</div>
+                <div class="kpi-label">Kekuatan Hubungan Pola Tertinggi</div>
                 <div class="kpi-value"><?= number_format($maxLiftVal, 2) ?></div>
-                <div class="kpi-sub">Asosiasi positif terkuat</div>
+                <div class="kpi-sub">Lift Ratio maksimum</div>
             </div>
         </div>
     </div>
@@ -197,10 +197,10 @@ include dirname(__DIR__) . '/includes/header.php';
         <div class="card">
             <div class="card-header">
                 <div>
-                    <h2 class="card-title">Tabel Association Rules (<?= count($allRules) ?> Aturan)</h2>
-                    <p class="card-subtitle">Antecedents &rarr; Consequents beserta Support, Confidence, Lift, dan Leverage</p>
+                    <h2 class="card-title">Hubungan Antar Karakteristik (<?= count($allRules) ?> Pola)</h2>
+                    <p class="card-subtitle">Association Rules: ciri awal &rarr; ciri penyerta beserta Seberapa Sering Muncul (Support), Seberapa Sering Pola Terjadi (Confidence), dan Kekuatan Hubungan Pola (Lift)</p>
                 </div>
-                <input type="text" id="ruleSearchInput" class="form-control" style="max-width:300px;" placeholder="Filter aturan (cth: Daya, Lokasi, Jawa)...">
+                <input type="text" id="ruleSearchInput" class="form-control" style="max-width:300px;" placeholder="Filter pola (cth: Daya, Lokasi, Jawa)...">
             </div>
 
             <div class="table-wrap" style="max-height:480px;overflow-y:auto;">
@@ -208,11 +208,11 @@ include dirname(__DIR__) . '/includes/header.php';
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Antecedents (Jika)</th>
-                            <th>Consequents (Maka)</th>
-                            <th>Support</th>
-                            <th>Confidence</th>
-                            <th>Lift</th>
+                            <th>Ciri Awal</th>
+                            <th>Ciri Penyerta</th>
+                            <th>Seberapa Sering Muncul (Support)</th>
+                            <th>Seberapa Sering Pola Terjadi (Confidence)</th>
+                            <th>Kekuatan Hubungan (Lift)</th>
                             <th>Leverage</th>
                         </tr>
                     </thead>

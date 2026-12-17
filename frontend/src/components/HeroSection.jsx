@@ -127,17 +127,31 @@ export default function HeroSection({ kpi, onExplore, onDiscover, interactionRef
               <span>Smart Electric Vehicle Charging Intelligence Platform</span>
             </div>
 
-            <h1 className="hero-stagger font-display text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight text-white leading-[1.06]">
+            <h1 className="hero-stagger font-display text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight text-white leading-[1.12]">
               Power Your{' '}
               <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-white bg-clip-text text-transparent">
                 Electric Journey.
               </span>
             </h1>
 
-            <p className="hero-stagger text-base sm:text-lg text-slate-300/90 max-w-xl leading-relaxed">
-              <strong>ChargePattern</strong> menghadirkan kecerdasan infrastruktur SPKLU Indonesia: temukan lokasi pengisian kendaraan listrik terdekat secara interaktif dan ungkap pola tersembunyi jaringan pengisian melalui{' '}
-              <span className="text-cyan-300 font-medium">Association Rule Mining (Apriori)</span>.
+            <p className="hero-stagger text-sm sm:text-base text-slate-300/90 max-w-lg leading-relaxed">
+              <strong>ChargePattern</strong> membantu pengendara menemukan lokasi SPKLU di Indonesia sekaligus memahami pola sebaran stasiun dari data nyata.
             </p>
+
+            <ul className="hero-stagger space-y-1.5 text-xs sm:text-sm text-slate-300/90">
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                <span>Pencarian SPKLU berdasarkan kota, daya, dan operator</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
+                <span>Peta interaktif dengan rute langsung ke Google Maps</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 shrink-0" />
+                <span>Analisis pola karakteristik SPKLU untuk insight infrastruktur</span>
+              </li>
+            </ul>
 
             <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-2">
               <motion.button
@@ -178,7 +192,7 @@ export default function HeroSection({ kpi, onExplore, onDiscover, interactionRef
                 </div>
               </div>
               <div className="glass-card rounded-2xl p-3.5">
-                <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Aturan Apriori</div>
+                <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Pola Ditemukan</div>
                 <div className="font-mono text-xl font-bold text-sky-400 mt-1">
                   {kpi ? kpi.rules_count.toLocaleString('id-ID') : '1.028'}
                 </div>

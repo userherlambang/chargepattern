@@ -16,11 +16,11 @@ export default function Footer({ kpi, onNavigate }) {
             <div className="text-xs font-mono uppercase tracking-widest text-cyan-300 mb-2">
               ChargePattern Intelligence Platform
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
               Charge Smarter. Drive Further.
             </h2>
             <p className="text-sm text-slate-300 mt-2 max-w-xl">
-              Platform pencarian SPKLU Indonesia dan analisis pola infrastruktur kendaraan listrik berbasis algoritma Association Rule Mining (Apriori).
+              Platform pencarian lokasi SPKLU Indonesia dan analisis pola infrastruktur kendaraan listrik berbasis data nyata.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -36,7 +36,7 @@ export default function Footer({ kpi, onNavigate }) {
               onClick={() => onNavigate('apriori')}
               className="px-5 py-3 rounded-xl glass-card text-white font-semibold text-xs"
             >
-              Analisis Apriori
+              Analisis Pola SPKLU
             </button>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function Footer({ kpi, onNavigate }) {
               <li><button type="button" onClick={() => onNavigate('hero')} className="hover:text-cyan-300">Beranda</button></li>
               <li><button type="button" onClick={() => onNavigate('statistics')} className="hover:text-cyan-300">Statistik Nasional</button></li>
               <li><button type="button" onClick={() => onNavigate('explore')} className="hover:text-cyan-300">Explore SPKLU</button></li>
-              <li><button type="button" onClick={() => onNavigate('apriori')} className="hover:text-cyan-300">Data Mining &amp; Apriori</button></li>
+              <li><button type="button" onClick={() => onNavigate('apriori')} className="hover:text-cyan-300">Analisis Pola SPKLU</button></li>
               <li><button type="button" onClick={() => onNavigate('recommendations')} className="hover:text-cyan-300">Rekomendasi</button></li>
             </ul>
           </div>
