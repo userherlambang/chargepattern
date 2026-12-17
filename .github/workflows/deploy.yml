@@ -13,6 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Generate config/ai.local.php from GitHub Secret
+        if: ${{ secrets.GEMINI_API_KEY != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          B64=$(printf '%s' "$GEMINI_API_KEY" | base64 -w 0)
+          printf "<?php\ndefine('CP_GEMINI_API_KEY', base64_decode('%s'));\n" "$B64" > config/ai.local.php
+
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
